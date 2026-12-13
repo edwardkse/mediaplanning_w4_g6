@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>McDonald's Famous Orders – Interactive Group Activity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f4f5;
+      --surface: #ffffff;
+      --surface-soft: #ebebed;
+      --mcd-red: #DA291C;
+      --mcd-yellow: #FFC72C;
+      --espresso: #DA291C;
+      --espresso-light: #DA291C;
+      --text-black: #000000;
+      --muted: #71717a;
+      --accent: #71717a;
+      --accent-dark: #b91c1c;
+      --gold: #a1a1aa;
+      --border: #d4d4d8;
+      --success: #52525b;
+      --success-bg: #f4f4f5;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(24, 24, 27, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: #000000;
+      line-height: 1.65;
+      padding-bottom: 80px;
+    }
+
+    /* Top Header & Progress */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(218, 41, 28, 0.96);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      padding: 12px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-tag {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 8px;
+      background: rgba(255,255,255,0.16);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #a1a1aa, #e4e4e7);
+      transition: width 0.35s ease;
+    }
+
+    .progress-text {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #f4f4f5;
+      white-space: nowrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-sm {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-sm:hover {
+      background: rgba(255,255,255,0.22);
+    }
+
+    .btn-sm.primary {
+      background: #e4e4e7;
+      border-color: #e4e4e7;
+      color: #18181b;
+      font-weight: 700;
+    }
+
+    .btn-sm.primary:hover {
+      background: #ffffff;
+      border-color: #ffffff;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 28px 20px 0;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: var(--mcd-red);
+      color: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-content {
+      padding: 36px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.3rem;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .hero-subtitle {
+      font-size: 0.94rem;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle a {
+      color: #ffffff !important;
+    }
+
+    .hero-ref {
+      font-size: 0.84rem;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+
+    .group-meta {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 64px;
+      background: rgba(255,255,255,0.12);
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+
+    .group-meta label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .group-meta input {
+      width: 100%;
+      background: rgba(255,255,255,0.85);
+      border: 1px solid rgba(0,0,0,0.25);
+      color: #000000;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-family: inherit;
+    }
+
+    .group-meta input::placeholder {
+      color: rgba(0,0,0,0.55);
+    }
+
+    .hero-media {
+      position: relative;
+      min-height: 290px;
+      background: #121214;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Subtopic Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px 2px 14px;
+      margin-bottom: 18px;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: #000000;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: #000000;
+    }
+
+    .tab-btn.active {
+      background: var(--mcd-red);
+      color: #fff;
+      border-color: var(--mcd-red);
+    }
+
+
+    /* Section Panels */
+    .section-panel {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #000000;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.85rem;
+      line-height: 1.2;
+      color: #000000;
+    }
+
+    .section-desc {
+      color: #000000;
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    /* Campaign Pill / Slogan Banner */
+    .slogan-banner {
+      background: var(--mcd-red);
+      color: #ffffff;
+      padding: 16px 22px;
+      border-radius: 12px;
+      margin: 18px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .slogan-banner span {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .slogan-banner strong {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.01em;
+    }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .stat-card {
+      background: var(--mcd-red);
+      color: #000000;
+      border-radius: 12px;
+      padding: 18px 20px;
+      border-bottom: 4px solid #a81c12;
+    }
+
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: #ffffff;
+    }
+
+    /* Concept Cards Grid in Background */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .concept-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .concept-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .concept-card h4 {
+      font-size: 0.95rem;
+      color: #000000;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .concept-card p {
+      font-size: 0.88rem;
+      color: #000000;
+    }
+
+    .role-callout {
+      background: linear-gradient(135deg, #f4f4f5, #e4e4e7);
+      border-left: 4px solid var(--accent);
+      padding: 18px 20px;
+      border-radius: 0 12px 12px 0;
+      margin-top: 22px;
+    }
+
+    .role-callout h4 {
+      font-size: 0.95rem;
+      color: #000000;
+      margin-bottom: 4px;
+    }
+
+    .role-callout p {
+      font-size: 0.9rem;
+      color: #000000;
+    }
+
+    /* Question Blocks */
+    .question-block {
+      background: #f8f8f9;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .q-num {
+      display: inline-block;
+      background: var(--espresso);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 99px;
+      margin-bottom: 6px;
+    }
+
+    .q-text {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #000000;
+    }
+
+    textarea.response-box {
+      width: 100%;
+      min-height: 96px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: #000000;
+      background: #fff;
+      resize: vertical;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    textarea.response-box:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(113, 113, 122, 0.18);
+    }
+
+    .hint-toggle {
+      background: none;
+      border: none;
+      color: #000000;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 8px;
+      padding: 4px 0;
+    }
+
+    .hint-toggle:hover {
+      text-decoration: underline;
+    }
+
+    .hint-box {
+      display: none;
+      margin-top: 8px;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: #000000;
+      border-left: 3px solid var(--accent);
+    }
+
+    .hint-box.open {
+      display: block;
+    }
+
+    /* Interactive Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0 24px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    table.interactive-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      background: #fff;
+    }
+
+    table.interactive-table th {
+      background: var(--espresso);
+      color: #fff;
+      text-align: left;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    table.interactive-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 0.9rem;
+    }
+
+    table.interactive-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.interactive-table tr:nth-child(even) td {
+      background: #f4f4f6;
+    }
+
+    .stage-pill {
+      display: inline-block;
+      font-weight: 700;
+      color: #000000;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+
+    .table-input {
+      width: 100%;
+      color: #000000;
+      min-height: 78px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      resize: vertical;
+      background: #fff;
+    }
+
+    .table-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(113, 113, 122, 0.18);
+    }
+
+    /* Quick Platform Selector Pills in Task 3 */
+    .selector-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .selector-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .selector-card label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #000000;
+      margin-bottom: 6px;
+    }
+
+    .selector-card select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #f8f8f9;
+      color: #000000;
+    }
+
+    /* Presentation Checklist & Builder in Task 5 */
+    .checklist {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f8f8f9;
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .checklist li:hover {
+      background: var(--surface-soft);
+    }
+
+    .checklist input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #000000;
+      cursor: pointer;
+    }
+
+    /* Quick Concept Check Mini-Quiz */
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      margin-top: 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--accent);
+      background: #f4f4f5;
+    }
+
+    .quiz-option.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #000000;
+      font-weight: 600;
+    }
+
+    .quiz-option.wrong {
+      border-color: #c0392b;
+      background: #fdf0ef;
+      color: #7a1c13;
+    }
+
+    .quiz-feedback {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* Footer Navigation inside Sections */
+    .section-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: #000000;
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      border-color: #000000;
+    }
+
+    .btn.primary {
+      background: var(--mcd-red);
+      color: #fff;
+      border-color: var(--mcd-red);
+    }
+
+    .btn.primary:hover {
+      background: #b91c1c;
+      border-color: #b91c1c;
+    }
+
+    /* Print / Summary Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.74);
+      z-index: 200;
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .modal-card {
+      background: #fff;
+      max-width: 860px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+
+    .summary-output {
+      background: #f4f4f5;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      max-height: 60vh;
+      overflow-y: auto;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+      margin: 16px 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--espresso);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.25s;
+      pointer-events: none;
+      z-index: 300;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media print {
+      .topbar, .nav-tabs, .section-footer, .hint-toggle, .btn, .btn-sm {
+        display: none !important;
+      }
+      .section-panel {
+        display: block !important;
+        page-break-inside: avoid;
+      }
+      body {
+        background: #fff;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-tag">McDonald's Famous Orders</div>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-text" id="progressText">0% Completed</div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-sm" onclick="openSummaryModal()">View / Export Answers</button>
+        <button class="btn-sm primary" onclick="window.print()">Print / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-kicker">GROUP ACTIVITY</span>
+        <h1>From Celebrity Influence to Consumer Action – The Power of Integrated Media</h1>
+        <p class="hero-subtitle">
+          <strong>Case Study:</strong> <a href="https://wearesocial.com/us/case-study/mcdonalds-famous-orders" target="_blank" rel="noopener noreferrer" style="color: #000000; text-decoration: underline;">McDonald's Famous Orders – We Are Social Case Study</a>
+        </p>
+        <div class="group-meta">
+          <div>
+            <label for="groupMembers">Team Members</label>
+            <input type="text" id="groupMembers" class="save-field" placeholder="Enter student names..." />
+          </div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="data:image/webp;base64,UklGRuKSAABXRUJQVlA4WAoAAAAgAAAA7gEAagIASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgg9JAAABCvAZ0BKu8BawI+MRiKQ6IhoRKaFSggAwSm7nuFWVWYqR55tuRFjXH8t/0vQv4X1VPAp8T9VT9MuFr/vuMekFyiP4l0Tf9XyhfrP/I83vrAN4+WP9h+R3hXjM8n/j/2P/eL/M/NJxv2wei/wP6F/wP/g/xv/7+qH/c8q+yvpV+Ajyr9t/0X+E/yH+t/zv///7f3V/6/q+/ov/K/7/uC/qT/mf7z/lf+f/h////+vrn/YD3t/u76hv6d/j/+7/nv3x+Uz/ff+z/J+77+ef67/f/7T/Of9r6Av5f/av9x+aXxmey1/pP+v7Cf9G/wn/B/N75a/91/8P+P/wf///+ftU/aH/w/6D/c////mfRn/a/+V+1v///4P0Afv/1gH78cTT5r9xfyi85/Kz7W/h/3F/xXul5k+xL/V9Dv5n+E/2X97/cj84/u3/m+Evrh9Rr80/qP+s/wP7l/nD96cTbUP/y+pZ31/4n3O/AZ9f/5f9D64/ZH/m/5D95PiH/XP93/gP3l+QP9v4uX5P/X/td8BX9E/t3/N/w3+f/aT5Hv+z/U/7f9yvep9O/+T/Mf635H/6N/av+N/hf3u/2P/////3S/+X3V/st/6fdh/Y7/xFEyTG6VMLMML3yp0Q6tPMa6Rsq6LprQQ7YHkLe/uDDZeido/hxOB3c4wgoVN9cKnNZ/w0jfZfqrgRtdfj9swWzf/RaS8ME5eARpxo3jXONUJzB9UdXOQ4oaNjxhJ7WyFpyF0A9JRxqgBWAeMr9IqWEOWeXmKQgOnamycbTt/XP1NECePpiB3Omanw6Mda9zFUfW9Kew3cgISEWzXt6AAeRCrDKr56yKEiKfNY7XdOuv2Q6+/2diB0QyDl+oGcTj58wRO5UsC2H/UsoajrUSXeDBuXSiSyQevSE02dfbYiwQJYH/ReuaP+WMSPOhXrm9sgxMpLgL/c+ypSMA3qOtRAEpdA8pgbAEF3H3whY7ygN7Sr7S4ZmSUYdQG4MrypK7KBtHUfpLYzTyaPi65C2YhahyROalT7rhocghhB9CeD8cwZFIpEjZUFyrPCEbDC0gmxz8W16sxXDXaG8VX/8tTmZ7xZjh0d/IPKHNEF1EEv50OSzPVXV3X9d/tOSmukbPUfkqvrKiiIqlRttjN1fdnmCtCXyY/kUBWhMe6BN5Glw6jKrxdvGXimN5W07gfxd5m5llWWnvcqKkgEx2ZZu6iU4EHWP8sA039EytBAVWzXj+/WWS8pTlox3F5ijDyR7ErR3Y1JXgp77uIATJpI6dP+BrNaQ4+grB+1H0ho777CyfZ8f3astM/+tvEB10/LraoZUyMPGjowq7UzrG7kS7ED/6mKZpk2Fb9TesEbrqfg7qxmm4ydR96NrRNNdZHWeh7T67d9vY17CZXcHCfswMqEpVLE1cOMUu+ltlv59QY/mJ/Vu3LTpvKY7zv1T57LdOK3XLVmE3E9ClzS87a4m6Dw5uC3E+afYt2/O3YkReyMY89HnU/rrpVs+59hmtrUAsJXvlC6NhqtZaq1YjgvlRX3EkSzeye3CzRrwKrBRkoSKPLzSrFCV2NO8HuocC5SMQ8BoiERPg8Cwun/EMhZpnqQmYa+JPMFblC26tsAnePEcvhoXYG3A/Yz2EW2wc1aD5pCMYDRm/xLIJ+zuwRH1RDW51v7K5/4O913X5x3KK/cJ77lrr/e2tbl4okvoWqJhDKRziaJCo38iTDZxAr0GZDzgZmysY6hqHLvxnCkVBTdesQSToT9wEwd2SRZyVdvVkQj/SKf6cpLEDQBejHkroxKEveJOMwDGlzYUuPNY25QNv27vN+16tygo+0+BwInjCSd23oaU2pJQtcGTJlDR/H/RnmVKWcD+XSLNtnTe/5d+wKZj+q8H0ZvhhoABiEouVJzTaYo+ymavP//sxlqbgAhYOnRafJvqX56b48qDE4+PKnwu5Pv7LjP2c7x2pIUqQ8OiioXzJbjWLy1sqbd+htiBFZVRNubFyUx0AJ0ZWbnAZPT2U4N+NSI3LpPsvbO02tvgKIoyBA/pyDq/7dA716fvYKkWuSmyBofOjw5A/DZJ4S6FC6782sbjfywsE7a7pZGA9EFtFSpAXby7LXgUFK3rl41GbkBx7XyIXbiM2iMlBMZlfaWvTPlWMNXUqv+Ik+9YKDQ+wEoTn94BCYnD+qGeZSe+LYbOpJhWApSU6AnXBdz0NwW/W4/epiZf+/xFTkxI/pG7NyJDbNnhBd8exkZ+O3trS+ISH0EpmEqDFQ7OYbMJyH52e9JLj+qe472njNc+crodxlKoCT0jdDBK16GbcymFYHAFnwJqQLvqo9HyYR/TJ/6ORePElnqLrsoLuyZkvVrMODB7m5oaPWpV4q3j3Yv3lsYP/cZCX+1V/GiWxOZG3OqGT1K+QCWJ14GHhiToPp1tTIBZ8uJ4eruMQyKNYhMlwUhRuy+mIjaLaj++1S15kyLQ5D+9zOQ1ocAgw+pfrBGazBM5uhwW0JRd826qv0Dh4Ri5bKcfg2Av7HvSWTg/ZCkqwuvSuz8bZoEQL+pIwMTvWUYOsLtxamd4W6+lmAWOo2uK+grbmc7VZV+mISRKMbm23ohCVj/1u3DIDqIJWrk9OS/JJJ7iejgYhTWX8U3jhyXa+IMt/Fr2WBRXPHyk8XOKB10UI0tJgyappB0Ugz03hGQCc4bngYRetmI9B5Kw/Gxh0BVEXa1faAYbf9CP4srRjqXoVDdSnn9fjbS00POZOI76mo8fuyF0aVeuQ0dmIYORaaUQBkd9zKEfMKKLmaXMrWfn5cCQkQr+vWoGZQdEmPCKWRDHR6qsHnAsBLEKsaakajWroBaEoJd0F2GmBVutthkD2iGaobsyNTkywv78DYUvMN8UIeRgCJDxsxVTEsVYhe1+zfWB5fLfDykcRYI5040t5rscDzBsLp84JfcmUl5qeYW/tzt2V/yK2bACH4bCpcotqHsZLGoPmy8MMOy0Xtx0Bl/KYebGV2iLWG0yosJz4UtxZWZLTC5fa4MqbdgVdUFTzY9BIQ2w0UJNeluo+4VnP4y8l1x500OSJOjboVsKx4D96rEpFc4G9ZRHOQWgoGxQF1tI3K1xN9d1jPL/UH0VFv9+hLXIhy+XckSg4Je+EKzt1nrH8dlDiHHF01TAfsEo6SkX544frZcgSDsvPG9ODPJoNx1UPy6Z9O9F9zpXMhn3OQoOdAWVKco4OAwZQ4Ls3yB73yBIqCQmgYDsIhh4EKzGeEOoVCNyHt6wVINcPgD4S0FXSUd3sYGU/b1AWuUPkDGl87hj7+vRMDGiTAaH3hambkN+QnefQ2IoDeI3Szi2mXH1MpzmVrf8kpRiZ8srg5g3zDhjYPEYA3NShqfLshWn4WgDqC8JbBvVIUmbHtDCdUhVBJOHI1SZIUcQFkALdXpnJg1a5Z2g58tJqawy5fZiel4GuH7LqmdnVwrwueD8AlB+4hnL1I2D90JCFIZjZQX/7sxGn+RCbHnwKxJbuxNOYxxqRdW6ZVry/NVB++CJWQGUprqy8R1LewO/xY5/gNxhPUkWLhEQx4Now8aBzg3bMSqU3nTozgxCWqbKE62N/vveWKh+MAgl1g7IFrzhV3ahvtfbzrtdaewgfczS/5GmN6kKgfXxSZJ3EzHVYSorRQTY43NyRuKiLVM/+P+iNEBBXXVprzFIHTT46+pfAN/IrdRfxq8EFupFQOR369BQKFDNOGDgFdqgSNi9MmZIX94uFL9Ph/mBfYggizdQY3332zz6lxlkbvH3PADYbeg2Pozbnzl/DMhpn/f/2ZcBpKIhpSP0o9UWTDR1LqIZxzEzfKHTgnod6wXpezeKBWRSzG5mQW5QZThA5+XELDy7c0o+jNbb8pp6EdQ5CmWRMtxTbMA83Fex2DfqfZey0rD83wGSXj2rbSK36aW9BnZSpI1ob8zj6+KbDirDd9dXuyMkMXPQSprWU7vv77WsH3szo7KGNapmx1n+0JCQ2RLpVQO/MKJnWi4Jo2w2L8GqDdFNnaQSiw5X3HtIB6+gLlutXMBPx6gRywErBi35Da4gwenw2L64+SlyUQ/Y7vvyBf/NQZjP+/5mOC179xrsQEdHl/lJK7I9dHB8rNW6UvU5dcGkRUUYjrUWzETBndHRgPP+OTbWtfuKmJfW2QCuV3LfIq59OQ9u3ziWPUOqMuvijw1EG4rZTd/S+6pCt4wUpavEdq/EXtwabaFf0KHyrVseb/aIW6NidnhCBLRmLP3BTiSdzy715kcupxzlw/txPchC8yATzTktMFYoPKRq0lXj4sXVOY7FztLg7tnfg4IBZF1lJSFcukq5Xus41rv6UfNHdxHcfy+Hu/bR4PrQ20zxCZsdEUehkxdqF/yhjpyboaGk4IG7CQIEP9oK9BkknFVNXRGGY3n1I6677fw88yIcucdVaFx2GRJdjqXNFTZ7/ZIvIO2ib9v7EWJkSoNigWqVNb7LdL4q1z4j8UzAvN2gk5+zwOZHjQCkix6TeCMimPcTEfeyptlpYwXdjJO3fGaGh2IEVBAH80XMqo3B6LipHeUJZeyrIyoY5ZfKGEpPH/a6eftCuOErqPcodhOXTQosy4Xli0g6rN5RUQCWQppEtwn/Ct8HgsgAA/ut3do8Hu1dzIf5H/UfPEH5C0Ww0eNzUgBVFpfERYOPePtJNQYG0W+fwAmbvVnD45R8q/xDN+zQaL7t5tRVflEopfN6Am0nCndDmE1cKQ5EBD5iwwAAUGtqFkt+f13W8hRYWeKWTyJhqD73UHBqP/uv0k5m2fcgCXPhnlOJo/+rJhgQAybN5Nkxa1uSFNskxKx3CngFMwi5rsK5wHPQLl3w9oyU+QVTAE3PmffrstZ6FyhYh9J/+9X1JRVvgBR6HbRPuddHT837eu+fvSIMERgG880mAQFbV6M/kMALaAI8PI/NkGdvt38IFEMrgTR7/731dFmTGOpSjLvnj4WnlvNi8cx3rGmxpPeUf2i2B7o2e5F90fldIxv/FSay6KJIWkazTbuk8+pWsOJXAA/uEHATah2rmM+B+/dOroPf1OE0Oqilp1EjF045ZfGlgBc4ChJSOvkl4mHy7w4d306QM9KYWhsFKT1G9dWiylPdKoe9UNzKhMxUL5n2b/L4yn9bACUx3Uyy/0mD4EuDMi+BijPjKWdVp8wrDhsTWn8pZMwWDHG6rlKRXAjgJ5STEZ9QpAa0iaYv1k29B8B4OTW179BtNuYLVjkGdXLMJM+S6qfVBuzyllPos3GckEAdZpkwbj3bW+PgccytlIfe8wTEbD9ZMVmCNI9hwDxaGI3zeWLy1Uwq2lIr8ctSkXDM8QrL9U6TYceA+LHa9JPQ7aZOs/WHEwoNkFXK9mhtirjPmY+Zt9AnFLl+r+8UDvtgABSzKze6+gjxidDvgA7h79vZXB2t/v0rbH6dQenWsvsX1vzErjgBiu3Cg70301EeQWOZoxhNjeYyCG8FRYU8vrg4Bqx6nhPPAAAjqW2sy02OriAi0zjfTFqvtBvUScbC738Zte/XGQwc/U9WDJw+ZVoBK2YRU5Tnj73hi7L3/6JBfanYfzz27fy6X+niIsZtyOreyacNOPHFTfqZt8KIaEi8JdOmZr5vTGao12iXqsGW+T7xvbu5X1ZKqRPZW/i22OFK+umtEbJtpUZw5akv/3WFnOJkP7+VxeFRwuaY4GvtuUkIZjx5n3EldTVNwCpk+JHMoCeik4tu8Tf+ygWE8DC/Uu414GKvVL9ZtgqVdttWvv+0sFoyc+uBj6nJY+VJadWOVrcvTl7kRXylGUkor8k3Tg4rw0pLdxzZv673TbtQ+lhUz/UAovm6E2wzNyZY0jlZ7SczUnwKrgqU6EUNCyopB3EL/uvnXmIbVcauuUTuUf6fwA9/kQ5ktb3gfJZhqqnQcOo6JiH9CEtWsPZRDKcU7LbmBOITxP53bF8+Oq0lg1U0vTkA3K2eFsF6Xq20VqVisIdIcgPREBbddS2LO/LSmw7iL2TsZiWCE2deDd9+mxHzjY5DyP4oNPK463o3G5OXAzhPzHRrHNEAIBZxB6ImtdLB2WOhRN5oGh6bBuYLTDr8WPFVYc4kM2H7oncBciNkYiqN2v5H/4K5FiUv/ZFu2R2sjiPKFhT4Yum/+MKoxtmJ0f0YNrMy0T/oq0gQiAsn0O1w9s/wEVeoquXGapZce/IX6FU2xf2kEzbmftyohsjS0Fdfl+m3jRNLRUNG20HvYeXGlEN33aHyU6fSBPPtOklFChC40T9SAr6RZOZzdsWF77TZTlQ3DKznDEH+0IBVdvQthDkHIdSuJ10Wufnhw6X2k2tb63nXYXFpne2O/19eXMeR//4VlvxO/nGVZ02IaV/1HVP5O/zjVs90rpamhQKtrmF245lQABijAOsPVEXAjwFRhB0A94AgcqreoUDVPLZdjran8a3/95xDKfrBn/To/mM6LAJLziPhvRBBpVmLcfO43N7S9zQ3wQyffx39XKFPFI0A1GQ0AwruLXXVs8Dc8MjI3z84AuFTPJnXCslFgaTGsy5LeLjsRfDVMvB9iotfwXDi3RKVVjXqf05a3B+y/UrEDQyJd/zCdbivjfOCcAHYIih5Dor3U6+/dc8mON/DN//WJ9ClJUtkkqBPuzXII4OzzufD84vX3V6HfzEZ5LSV/9HHb4++KoByQExSa8AEzOTuwITbmW5oWTB4CrXOeNxR59reEf2olXu/64RpZ5oevJ0YsvvbWq/hFY7B6R8QThPvSFKQdeFabymcs0ytKnvdJJCg9PtPfqqR+DznFv/avjZDmuw0M0/5V843rWmMfKU3fyFfxik0cNQc/k1meiJdzJ2g6IA4Reh0LbDnTYU6H8SkEc/gTHW8fmArKVZd/AyR6rp1cnMU9m7Q3vm9Ir+jYGCRCiok44pDgyTaq6PKqAPPuUCBw4vZo+aVFFm0g1xIgqJyz7nAHT2UUVsAHNVyXLRoOj0U/4+h+xQ/0cHIDZ8dyG9/Usuas6CyS5lD3pUnN2RiNG/mujX/36AI4N/8nma7nK20SoNEryt6U7hTEMCdF5YU1gR9lXP2mTVXXmANzjZgB3Lv8d0oyg15TKrQ/a2GpWvZvJUjbe9/6uoSYPPWfMhJ3hAd2UBnloGPafjcGMEpwcG/h4XRRlaXklfONUi8NFlT/v3weTUgEJAvN/RUksdD40oNXRGTssRUjUyuWydolpyrJt80ow3didQpjuLqPU/hW65Ue1KlhCfDXsXI/w/Wj46ITunIvH293yaF3Tezc0pXmK/7JhO99mSOiOnzo2yywXL8hALS1KJ0hx8pnqtURdWV5bwvS8jaFKolpVCWpPDy6h5LsdhgNIWR8BkLj+ZuCV+BhuB3aUkwcIXFWhQQM67D67wFwfQDgb0rY1jj9Y4OY7VUPopqi+i7lwt/mAlfnS7OUzAWd9s1h11CIo8f4pD56fX/RBj9WHNFLcsNwO/ZXf3YfdpjHFBIGKUH78oEeECLZUR0F5ZFMF9ezdC877bAlaydW9Sj28JeFfdvVYCbCsrICanyDcvKZEb0O8FcK4kYoARbvwQvxzNXqedRBJnRH0F3Hd8GPfUEkwVXYwmlOgQJeFYZNNmsYRwaSii0EEwI/IrRc6qug3WOGAeEhN87f8XPH24cNK3FMA67zblevFS3c62jvqNw8TD3+K8iM+68S5QXm8C1PnMhWwl37RsbIOT8Gz7nqjxqUtylX3N2i/f3H7VjWUGo+8WsOrY1Kb/h2zE1X4ruRe/xzESfaWfFE+p/oGr6DpAiYyDlYMiDWWJWoKs97KEM8zXxZgTT7VSn43FSoVA6Mm+oVRHnU9SE/Hs9i0STSq+wkZqYp/SjUcKLmLG97YiHsnogmMdagUscDPQvw2gwSVg0epgrSkEMYdpmvO2zPcZlEveJgTS3T73nNI7r774bYSRrf35wmahJKn+e6ikR5Xhbd28qaFaMYr5y5IoNsunmkiHYselO5TKJESwHjuipMVngmtyucWFAc0yT9rh02X992DH1mff6XUfjHbUTPx65kZWFIbXnt1gYYGMgcvjRtdjMY7FLXBa1D2kkQ4o2kWyrimPU2n7engXtqCZTeA5cVU+mTt+bhHv7Woh+5ZW/FtF4ObSuktDpSDIDHLU1PwO0dZ8sNb8iAfWAYKYEQUt0pkM/Nz6OTl8ahqgnlOzy3rfvid3E8UDXwB/5U3NsExUJhgFHaeeWlFCBAE5b1MAK9WP+Z6PulOi/4szLtYYtmLNHAR+ICAPFcKqsRXWd76lumZy5Ge0uja3vsSCai/C7GLMmA0GivDyRzgMYqzADo1d3bSbNR3YjTOjheWazwtzWy+UIvgOXUA3oACFLulEe9bGcl2K07cD4DdOs0wUD78XVfKFmwMb/h1RPFTIy2EpuEnz930SZsc7C3qRy98nzsEGDz2GX3A/guNGg4AOKWZRPa10nrt63mRakrKcPel0fRyZmG27hQdJiVZKh7Nd55o5a89yP9tCV7y+Ci95ZnbcQGCIFAhNv0jlT5EsAIk0NAxhHlHPg2wYt/65FMMCvLjmbSpAONm0sUi24KuO+ZjWqn5RtWVKbjxw0axHVc2a2cz/2XuaYrYVqCHMjP9XzU/BMUl//hD9e/+DPiYW434ZOMO59kpDsgSUlD5jxuFBxaplBWNHkH+0Ved92TK3FM6HuhfaLL6ZMuhiGqW5b80pLl4/822fOrxHhYzLCL5Ol7G3VIAmSpo5q+EgghRZMUjiqTbG7fD6cFbsBwYwZW0TvHrTYkeGMdzvtFKhbv8uKa8BB7W4SQ9+rQPLt5v57OxF8pZqk1JCsV76OscX3aTQ9ZMsBA08EM+p0dHaZvZJiJs9SsyNFCE2KNu/qTJuoqLKlUNWRHhSTl9I2j/e8Vv4bFt83RwKY1OaKb3GrQbC7j3tRMJT1l4LdahgoPFejZpK4hjqfDI7q61OA8+Fp+g3cBfgqcVe0NfwfbcJzKsp9pIVN8df/wahasSfUtIN8y7ivr83NgYGn2O26PHQQwxg7JR03gQUAFmw8OKPBY/y8F2VarJIBbQBMeGMX/Od46ZK/+Y28yeU4l3ZZh5/FHxVWKtmWUpLo5VIV4wXnCGkMCa8CHKja1PYEFNMiSVkQ1UxEnPCJnF7n7JLrsqSjhC28J6MVfPMKtFeJv0QTcEzoNlNnvs2cwi7jXK7/SJ3ucDyqUlrsGIGi7Z/SWpT23p1aZW2UK34Ol0ST4FPirIqQkNBXBXNHgrmAXQu+C+HATQB6gogjnRwfGgXnqJ+R+Csz4/4uIeR/9Jwoy+zWQsI+bnSQmdpmzWCiA/QmW3hEWVR6nT9Ors0UQxok8psPIugz5+2t0/pXVbrs7grVie/JQHbHtc+a0iocUG5Up1CMrpptTQcJ8KBcTDY4gcAyQA7ky1N6ZunhsrzT7QTiaGMMz8n11vk78DR3Ui5cKXsEp+htAEr/LQSthjM+a0J+i6/OFR4AucnTJjf0NCL/EQvHrg7F4cv54f5pUDimwvG/X7T5hXUdM98xnYwfRovVZwa+8MKzYz8MhY2SSUWqAwxcPANiFQnYQ8OgMh9O3qkLM5za7MjxXnrZ3gOkVonrPYaO+3G1fYslTkEo77B5KVh/LrvUsenK2trIf84J3yQarV44vIpYhdl/lg4GtKVGKv9GEdutEbgNdn0Errfirvnyoi64IhUjT5l1kRfbTENo1gDJ4amYyAkdROYCPY3rCZp7V9AJ3sm1PMRF7ChoRwm6lKlV2FReXCicG1bUdnDMkBws4AugGlPEIaBykJWNEjrTknmy58mQCirMJbpI2666+3/CgIiCZnSZphcqp2DUjP7MnuQz+VW5qlsfgbc5RwsyXElkPJC8c2OLuNSdxX38MrCBMlHbqrbNu/P50OHp0hAej9yZAuB9FvI9Z4ORqM70urn86viVsOokRLbKHgMJqSdWX9gRa/0yoTnD9VMGxU+yPzlcaKwp7oMk8NclG+20ITglG6xlu/Psg82WMf7/BhGc7W+aImVG+q/JOXPU6Lzo5iQrbDGHrmKvlT9i6ihCfv72XA+3kzMKcd1S2nzyjjhZLM1+mxTQAHYQK2hwCpiM/18SbZchwAaBuQ+mA9PDkMC/Tt6yIldro0BGx1SSzqCWEw6jXsQQFA2aTRNvjzXPSyxMWMVrS2td1wkM8tEVw2Sn3hAWRIkAAHaWsOKmAXGFpufWuiVc7Zco8eE5VkIttIh1SDY1us+3WTk0RLmt2JODgqr+v0cBMNh11i4sQD0H/Czf+zcQShDlY0gYiKvuSyK/wp3R4V+4PGzQ5TaB3KwuhOy1uVs2mluzuHlyxs8fs4oXEvAgrGAZZeDc+zZysB5zrZ8in+XmrzOWaJkVB3MhcpzMKH+FPAXDVmXzLI18OI+6eSe8aZKvK95mSo4ZHe+PyvOxMrtXCbIpBPqciK+mgqQHff7kfDvq1fyBUe1STBSTfE2tsiwaLM2k436foq5hqZN2dPs/bi6vyZpMIrAOKnv3Nia/Y6bFRkUpSfT7nEZOG/2SedcfBAxpdjMC2EnORUkbMFzGKnRZF6QVKIni6vy3IaT9j6egG6ueai+cIV4kRuOkj2q28jFn+8RTIrxG0YC98xNIE3BFHdhem+SuG7WTlI7E/PimCJOUeAts8N8DySzavY0Q+RVIYBkCqDBF3qoP9Wl21ZcRjhvNdZCMP4mHVdpLkbisyfUeoR7piLCj61W4TFua/ZM0Crjjphh1N6eF9zdvgK1emB47bvil0+AUaDU5ARzbE8UuziE3Qet59OynxcBohmXFrD5byf8lgxYfpLd/ESqyrLoCE7VcJZr81J9MZhvmG3uVABGT2NLaLH3+PZV37ipcj/VjcGpKIwVy7zuAqNCX3zwAcHiuqT43YHuND7EVBhG4RGg7XPAnTHaftRGqreji3SmBzcw9xkmIKetx0QZZsDqDITyGfL6OaEkwzwHhhBxbALs6p/xLjed531wo6rMQU/BSOcBqJEADJ1Okj1D+vgIvMVUyjsAhISOioGzyhbm85JjUVunXS1LCkPgcg2ZGSFmCDpLPXR8oFMHAt2RuUqMSpwZkQAaGZWULqpUuSRjihuj8cjacTawss8CwRMII12BqKviM8LCKOJQxiBNsrGwdNtLjoq3oGrGbWYUtjGT853YY4cYes0K3FgWrXr5ce0dKpxAvVMiX5tCUjicSbNXEloiR3xKqYqJJ/vFJ3qdwsXMYqPBXbXaE+dJiZSTZzXQEylFL5fqt22RnVx+myRlsyQCyuW9a3XFRNVpqPmzbSjm8AqTL5tQlLBcvI887fuvY7WvjrHNTsvRBw4CIrlEHDwZtPq6ok/t0qaOSOhHDGDdOLGCKoFyuYIwFuU7hQga3T21dHja0mhCN1AXaVc9+iATTtimw5dCOrSeXvHWjNxyA8a7jZqQG5bp7gALwDMqTxqpNd1DwJqydIVWnX1bzao+KXKeu7RCOPJkuOvrtK9fR8CzhfJSYjYijGBVrBKdlvxdXr8X4ZqOzhJ/hDidwPZK4HHfMp48MViv/bRTuD0ZICobdAbo1w04krDtz2LkaKmuvyyovy3UKDjgafp+1w7la5CosNH82EHrRsTlp9PFxRosyjIEntarPdQooHUqPQkrnhKKIIb2r/2HRegx10ycP79RVojq7VMBHLC5Si1RzRDmRFRwzbDlDW62wH+vm56oD38hV1qK2Z8SeEc/jZB79vKRAkR+ufD/povY6iR8TaJEVclb9P4EFmFD8Cful2u6nDsVuai5ctUc+PIIBDwffJnA34pGxjR8S+U/7U2s9BOovsdc+Cp0rbRWjvk8APkradkfU3PW+0QSFHQhQv2SmNaPaiBLOy1W/I1shv2xLUb/yjhYcFi4BFGO1QI7s1ODGF4lcw1PS+kb6+qklZg84q5iDuRLMvWC8bHxRBGQi3vrggeI8nhWVA4F147ctB1QyHezaWMwSvTyVUFK3+hzR5w0LX/SuJd6wLffwR8IbwMuTKWhz127CptdZeLtef1DgKDiU5keE+3Ls0JFFRnH754S/QGaaiyZTNoCMureXqB6FYVwxF9Q7zKSsRqwofY987HkVrvUtI/fo2rDjCV3cBLbnHvBZSG4Jhrc1Rx0Getdt69XNxRPMtawapAeVSvSsIdGWS/ak7ePVezZfWX7ho+ywcQl1k342xBRu//Yg46n1puKemR6y6uWVfwn4wmd5zC4wHl5BmTAcggh0TPAtKbh4vtZxFdXbnERriOd5Fdn5ldczb44O5OM0xKVqMVKWILPyiqz8n6xcIQNRjAMcjF1fKkZ17MUz22B38EfGeZAtjsU1mVbNh3FbgtGyfW//F2UmsoCUR2OZV+A60lmv+LYbrTRlkjr0akMA3mTjiVVspJLSkaN6EfKaht2pfHJyPFmsWl4XsspBAZaqgFFkRh0YGKrmtsFTDGe4Up1B6OUlXUy/cIf8qG2MzmVGySg0I/SpxkhJOKXBkmDpIg1ADlXKaDFYk9MfOhquIYO8eK7mPchrRVFTwdhEZvEYHv1/PjPafUFUtAel7p53+1x/op9ERhkaMq9Z2N5ymNa7xoZ5N85goBichOdxOIfZiLcsFeNizS/WPkSUijladf5SYeky/lxSG4vl5kE2Zc/yr0rjn9zpquUu00eblcDPpXa3VvA1oT4r/m7atnBKUyCs9w/4kLuZRsnJMfbfWus8tHwfIqE+dYzT6Kiv6CzLUqnLeLuNSYSkBIPTZELCxRQvhMoQGBoqiv2ZQOe94pzPBETfqDmY916fvs/PpUvfviKk56Lpoj6NuviEL4SAyU6xeGKILikjk0GDzLOPunAo5ULUlsCIj0TW4EMoxdY0vSVLYK5kxIqrDKLMy+CfdijW5bCl9EMH8H6bW7LB+lWRCGJfOGWp18E7z3U/Z/+daXpMS+4KQJHjM5/Xr1y6M7S9CoE1BH2OtElS3nbYB74HaNs/xXZvB16TPaYKkhpnRKmbjryVwyZE9esBM3PRZr0WZkKtDbChAUaX12gKBeMEhfg/2Afc8UjGCBJk9nNFia0msVxMIu81pT5fALMGMP9CrUZIKGnmOnmqBhcUHqC1LayRk17x8/wR3SiY6IuyOCfNvBWZQIuuz+2QSjsc8MjXK3DcLxTSVkpcHpsWg+HmOgYfrXlxb5LNMjHAXsmQf6VBXUFUtQ+j6+UO0P/wfd7bvBTRL1eLlbH/HZiiCDvat7nnz+DbucL23SLuthYPskh3KUSk+xoGXbEaKc//Z+loyOxV498HtEtk8va7pvY0AfMtNuVvv2rwlG+XgCaBwIDU4svHZTHsT2TliwIqcThOy6UD56ws1BixKqKqq9apUpXQsO2nO8m0CvXfEAdxU5reXuSuM2lPgQcd7X31a8Cmx/7c31m7xHK6NuEq98iNocvDDsA1ElsOUCk+s/PJsZ41/YjYA1MnSmR7qe6XxSTz8z7iMCPzSXfIPjIdS2mj2fbeTVKB5WmqF/3ilIinRdf7CeGDPeF90V58aIMOhZ+uXU4hEUde+JJPD+eWngiH0rWOyA22sHSE2zBBO7hSulyq2/FEgS8VsfWnwoWU3rH7FfVEXxvsQZDMOTB2EonsszCFX3T8amVK04BMGFtW+BRMQOBhakqMGJri34/GkJkOdR8EDiYBPUuTiAsaa0qpjlbFbmuKrMVTTUuuf0IRN4T9ptWxeWzVqkC8/Yl6I2wXvOwxDn63rxaYk/Z1BDoCH76E8B/X1COuJG+luMP+c+mnfAegCeja0Y+hFOWdt3lUrPPSKMhbITxSkYlQdB3NejX+c3WfphbzfCWgMATHU2+fRVG8na6cXKQ7gONW5+F4ubgOhKlqU5Em8KuT1AnMP8UWxx2LJbOFyWdNEpBASZ6J2UG0nS2GL4hn3JSpVtkorXYcPhUPp3QDsY/833rHTxx9jJJ/JpZQGVKXeWp88D8xKEVyqel7En/axMcNEtiL1fV4n7BMWou++TAuLWaAXhn2CvRZFJ3V6n9XGZQaAR63ej6vZSBaI8qLIC0QOo7GKojNaqjm89JiElHofehYxncag9bnX0Cm+5tFl7IHvdAKk25ifFTs39bWJ4ap7WlgTU8cU1hYUNxshH7e2IOLavNu+AV1t8CPMYXwMTfURgIu71ew5bPWJpPlFZ85Qw+j4AV2UZTC87Q7ZmKgW64v5C8X3ER8JTe4X7Dn7tbsRC7/JSsSMnA8FDOTBYHNSkKV4TcZL/WL/Jqq6pluGW1o38c+FxKwj21NS8KBVer+m9PZB35jkY+WBQ2z7RNya/LIX7vMJ5dczQjsWe7PTZiVyqwg/jYGF0Yy8swd/BuH3O89s8ooa7CiWXL1fbOac8tBYwuRN/TUwKW62MFlQKINNmjP9ch7kvXXNT3qzrTLs0MyBS854aaamwXq+RE1DF1otmFGCua7ok6qWj9RV9cYO49xCJfWF+tYrOEzFhag0fcpbfaUMpjdi8l5ImTrzHDqGrAByhns/Wvk8aG9eCB+WV7xH62bgKj0TuwSIGADIl1x9Nje8QqS+ixVz5uBxMdBoy52eZM8agFdcaxn1JKAq/mMaEwEpL+9hxUltKTYW63LC7OzKNA7nhKz6zmQJTddnmsd8fnkbBNJQUdc7ZjrzX9ha/2a0gqQt/Rw+8W1Z6v7fDBfm3ZEEjYpDV8XfHRFGr4Q2k9Kf6kpnO/3u/yyCSjctOEoxeWKPVMcHwKgG7zAAXG2GBjJUj0oGi5XoDWtA1LDWR8NjjQ6py+3KYuKHSEzppg2Me+SZVoLTS6yoLA7MaY2KHE6+STd1K+PHnVQ9yput3s8AxaNHobPlNribx/KxarXyJKTNz+uAKG1wbpPcVYSKE73Kj/hQXVxoXrVGHCQKl4Wk4odBGw/3F45qMDGLvZT2B6VFmWUXWsnEZgjf5WzVuEPhwKvBqlug7E1JodMZI14vnBCeIEVL4LEy5uPM2Yy40mvfIqYvTAHKlgjHi+Nx6CJSmrBaYBwuv+tovkcHsVjvmT6IbabfpXo9YOwyY23elfAzqioZAvdR72cANDF9b0d7Q0RbQQHaYCHgnPL6CzvtZmDIQdFKvbspPtX9EhSxSsqhgQCcenAitTV1jxf3akRAnR85UTyz2D9DfJjAZTg4LO+h04roSMuU71BOkYc6evOzw1R9Et+KoXhBsLYprLTEtecY9wje+5ODF3MSVm0IYbQWVcC61OMpsfKwfPNyC7IBnyrpl83GItWg7uUNcAAcKSXBKj5jxXwr0zOA5HcDqz6DMaO/HXlOAj7IgyCs7kkS/efhwESR9ZCh4yM6/1Knok437I+9Wd6FBgExieGtGA5i0iGGopf0wHh5iPR/3IqO/38rWD50Tcf11FtFlqy1iNfYMR/sMqjzmDxjyKDhDWqWS21wjdbFCm16/BZVYB+5KEVpz0rDVGqMP/XhVo3lGz0SXokhaGpyW0fmE4Jy3SNnu3la57EirkOQwDq/d0pcOusMR+0OxudOcUl0QO6Nql6zx8vqYalxkONeLOuwDBha0wIvEuk5pA+wK+8MJ7+qHiLlDPi1axP43udi2p43Ha1fNCR8KhDpmt4JO4wn8bjXhQwcGVIdhlcz0E/77+UweKPSQVBV4RkmQfnxgNpjZPAGz3ToL2QnaMHy9FRlpLgjwzW/l7e98ww3W0B9IuAM0rxlOEIo8VKORnMZWuGsffq3y8SkD52dLBvg9vGVdncgKoWHyng3FyloQ4C0FPZFijT05SBtKIs5APa0sxtNb9Nxrw8bq/gohwNy3BA+32YRA6wrYBuxya00r2KiypJJQwtaP3mfwurOxPaMwoUZdkCHytlccQ7mtGQ54PdcO1cCKQwH6tbWIkUkmrhdlj0zyOSAgDm3K0hQnisX7nzbYhYPcmyxZneB8mp3toFBrsfw8bcKIMbOHig0qxBBz7ECidqkdkpePUfCcoeLvDQN+RPwznMIrZfqoN20WcIj5AlVq+bUWsQ/1U4vVeko/GNd2jLvhiUlrav+TZkrp/L0+7BKJDmAoE7ySvhSDgHo6OXBlOP1HkNyZdAtfLa0hHzLFdFc5vL6ApCt4KTcE5YscNmiwn+rkN/bINvGgrV2AHBDXRn25lFQuRzY9DV1mCg6TWpihij0GoI2nUAL7XcsSFJch3fS+dlfWxkaCMw8AaF6twxpCxWhzvQBQlJ8x+Zt95Qeu+0ESOLxebJCyFF6zBNQp8OlkJrqnBtS57xWdlqIB1aJ33hiImNIIjKGLdQOdRHEQgCk1qaZI7Vu+MhtF3vfxTjnY2RRrSTcP/vokceSxHcDe96G2grCRNjJRw0qRMaD0G+FvjiSK2PEQGvE2OFVFyLkcG7d1wwMM7FtKpqS4NuTFxfA/dDHKmQnA6uO1ksYF8fITMOUOYw03hgxJxzZ6zIpYIvzfAo03/BvGTUgfqvsN6e2Mnvwzq91FKerB6D1OpJb18JzOUnbDeZj9L0OJLvxBxyXbrnO2az8Dl6SsrGd/WtyHmQemJSGZ6UbGKjU5xGKjvmR9YoYwI2MDbcprgZJ4UlFD1j7gB5PwfNbe8SkDqa+YCQYOneugYPTKpjKtZYAjo6toTJW+9NcciW8x46czr7LSKjSqT9pjc7qAaYWe8MJ6wbVFJ6+gd1BUnkdlRiC8D+LYOF9J9LKzwVRCNXcvkoOwP+L5hjMFcbRzDdAYdrkmf2C0vjmBv1mkNvQ/4gOWBk1FA0HWx4SPdsti2jvX3qb326mn8VrLpsG9mkfJTeTD6mtf4NJFVFUUdRDAsp76e1JtfxE1u5+1UQFsTe0FR68NSd7/hbLpUZUkiE7RTFB2lCwn4Ax+ji7+RX5KPNul8czV5p+HSGCm5GMu1mC2j2/m0xmDtb5pXu1OguO8riUATRqWJU1bkKrNpyKBtkx4P7LfEJ5j1iEAS8l8YeXmDQBTqvEwCOWUAK+haN20g2tISxBWKFdtwPMz2ocM7YLH7zJdYb8DlMB3AGLZumJ5pu0OZhYCqOz+6Ej/13d+a8j4cGZq2mSeHwxW/66ea4WWNYuG7SMrkxjQXqh1l5VJsaujOVt8DFqlXpXpEqKnAKLEIi8nnpIz+0wH+pukwq2EBXqBMSXqsCW75TFrdjcH2r0ICctNm647U+JzB31d2jlYuT/soCRzrsW+06ypiIVJx3strByA05dpu/asSeXrhakoOy1nncByMBq+hnkJBk5jCg+mzfcQ/nn/Ft0DUqjQxT3pBw/ymjG/YeWeYphVGUAvRLL14JxMTcvkniVUScZPS1cLG+z93MfpFUnZipo3pHN6LXV0ttm7yViVEd3+/oNGXSMhc7dKXIWusFqKYs28n9db5gEZ+bPjjnq1cZyRbS8XgiC0sYBVXzz7mUPZh9EXA6Nt7Pz/qbqBoAsp91fj9EWNqiqqW8Vqqj8cxHVtfH4YNuKBtX1cMvfHwsoFmnluY9omVesBaLCeVWtwxwdBqv4AK3yciBGwB5BdOzhIUXtLPiEUDx+x7rweeo1cfy75Ve8mmu51Blg2xE6GQD33LcQTRR0BG27Y5sLr8b2y22OdWUJ1K1gEXLnyBifoWNGrpC2v3RRo6tILDhIjKQc9dCEfs794ZHiBQ6GNZtbMAoZvtlPtX3YZw8rk3DlwGXCnz3v7BD1m4yr4XrAZUubpzkoITSFWgFOsJCA/iJVw53X89Ra9qszbsxWWlSEXGIhWr3f+HxsK9PeMy7y1hQWnwqynafz5Bf+nBIG3lBdCQOSjbvW9x3QGnup0LPWPvtTqXowwORbo0hpsSdRO5oe00w7jmuNeADnarBXAUW25t5/oijyOKw0sRR9n97RQ2ARNXmVUGSgci3e4aCAHzNje7ZzlRzGIhXz2x0USo36sTOQFZTg3HuqJB9Z9zNX/xMRV/FUGBCG55dSPR3erLcNjLtM71IHPB1RyA1KwVm7/KnRvEwfiL0i49Eni83Q6BI4OGXe1S0aPq0LcaOV0ub7/etDAKnVMnhQrWMAN8oTNu9gfsMoWHTXyOHeZm195vi3i0cwHKGqxs0kqm9jGPeqG/IVlvhBjNG6+S2g1wKq8Pre8RcSxvE3OsG9szYZkT1U8rgaGdvjvdb26B3YUEFRjssRrx/GNy122goF2YMCcvqlGLIkX3d1//ncmwtWNeVkhr5jzS4fvpAb1fXlUQw4k5Zo/C3H4DAHDZWZH4gEN+lpTu5qD0QqT/Ek6/IJSy/Xtqsye1/mdvzYn5i+NYdN5NnNF//BT2pXWMNSqUhLjWQeqNY4m04C7RuPgwabqihA8KLySdL0aJ2bC1PkdV/wOFnXfPAhlbNbUxogy0v+yr5zOvnhKxq0mehqBLo9NFpLLqx0ELEdWyH+X6wsRF0sCIIriMd8oGDDnbM6Wy/HRTfpAAyQbMEhvzqj0t1Zku6VGV9x3fdAFGIhBnQOsFnSffnOqqIl5REECjbXroiEnIA12QfUWzTcola2kf6Maug5v76e2j324ekJQZoS79lXe6r93dP6E8jG3E+eYh0gkyV14dqDYkW3hva6EYXI+zA85qieZ+ZEjGoDpcYQrCttyNQ3D/jGQZkNj2/f9RFJLWf3IKxYP7XPtyimpjleQzqz7EpQ6izEU2N1sAt5Wq9YQfSMvev7xW1uznzqqxt7e0/v+jkkTFOXLVq/77q/OOCrBHSkUBO6gUtiTvYLZXkaYBtqgEy3dbVbRbu7UUlamcYOf0StCSqHzFQmg/piOQRbUYQmVzfhoF7rOmLSfjf3FK9rLI7w3d29wdo4IlTE6InJFKGzknqkWZom3RXn1vec0rxdDBbUhte4nW2bPoinuW79AAoCcHeS+NI70NJiPv2+bdCdjDDVbxF2aLemvRY/QLP8kJ7KR83NUtc6i/TTP0v3/LPDT6SEYc2vJdUtGJUvfhcCTqZ8UTNYJjlcl/lKaP0wa8LBkeug9h4Xs9TGApfyFpFFfciqA81GHuVX4pwauc3R/cblfjtMG0bry9E6gQ1NBvSioaGzokGzYhYq/UAvlMbrl9NwBkwCChlTxIz4LQfXTM4ApJ7aIhiZb3sbxsfrRpY7YWIEgBgRAnClU+qZlKR2i+gxRN9zyZB+OTqXWQZSn5f3GicnXlnST8A4K/EzMD1jq04JVnBjcJ9HP5FTQcjAUSHRlPCB6Ct++MFNgqV4FrCrSktIYig+5XI5vU8sLv+gE38v5Sl1Osox8rVOzVa/O2ArPfeDYTBDGMOx6OO6ZugGNFE+KtZxdQOuXO1OgL/OaPXF3hFCb4zbeC5nUTug/NtFuAHeaAPqyP7xF2PqWWKv394SDpNp3l7rIxY7OFhz5gpSu4VjVdGN5vjPqTX5/35Q0r2WSyeqag3H1gobaD5DSF4TEayBZBA0VzyxxeJVzzG/AXK6mKA4dp3daEQavDVkgklMMY454JKKnm0REpR67dB90/43ypUWvRikwNcWBu4R7HIP7iFmVvK68IgQPwZr3GYq6YnY0vRQut30fn7InXVmom3Io4RbGFNS9haLDhbJoUCGHjnuIEei+x+Yt7KQ21LcBw6JsZZNR+SUA+O0qOWhIhk4wwvP/V6Gh85HRp0QTx2hvngAG+D12G4dLS7AyqvQkTO1MAr5OFqQmVjohh60X1m6p0n7DGCkX217kIRKSb9CT4gDp6RPCZB3CUiyP1Yuf2foXVYv0BrbvCnb46I+o7OqIFWNHP+7GjoAtp+Ek3+z2loYBPktudr9535csQSQOZ7zSNiXZx46toSj7D37qZqNSJG+idXXlYiRUy24kLmS5Yf3ETLIBl8YsXE2Jg2sMSQF17DavMXLm0DvUBMIfjNIgaFgG4Wz0C1ZP1FpO5il8knZMEWxd5C2BNmPUiANm0XLs2XLneyGwNIpKByb02y+ppSPL2caRQLi4H92oGQbpn2G89BE1fyRplmwo6apQjWOeo5h7bST5fl3OoxPu+hqneAE6viP2VcZP2v4FftM/4HDMhq4HUk+AzAX6rf9gxXKpZC7dNiQAk3Ew/pCuf+Ij+sPM2BGNlu8slEzUx4rSH+XAS+Zs6FotsBYBvVswiBHfFwW+PJCM0IwiFkax2tviLe7+jCuCKl261YeoH7N7aZX0hBeap7C41E6cVw6O6MhSj5/+tZqDNSrVkpGQEO4ER9n5bR2Ee1mq7V7PuSpjubCzDaZd2DXUnxKlHHV0jBwvO5TpqMHdHkhuVNT1biXub1ab0NExvUNBTNiIcnNMxgUAakQFcwPpQHFGZL5jxeP/UG6UAADpcaU9p2cK4TO6jsLKmp3Dr3PvWOplBjBuH9K9z9zQIFjNjQKRFEtvqZQtTkUarEbfHy/v2tMPG4i9IF+VZEr9XkEhzGTUdSKwXtGJ4rYwqGFJfUlNjISUMxJqcXDUsZS8QL42BLZ6MC0yU6rTPWvoemwZEIRXlI5r+jWASEMagPyZ7FnxGWbf9kIeO//1MIATqHv+wtryK0lIK2tubwsNcZRPOoQE6UEIPibL8ImamMtqqNbhKhmitm23XJ5/f0LY7P/Ytexc1xl6/AQInEfxzTjOnk8ZJDy1xnCHKB5BTC2wdKFQ5wNLGXc6KhIMLEM4ctFYCxIiEBEH1DeoPDe1ppGZVIlh1qChb8sCbxEXbKYkwANJIouGUldlEiw3igSF9jDmPXaeGT+9jxEfBqwiJKo6+U7ukDRAPKds/1EcvYNZ38gJ+TifcG+HmUEDdlpgGCwoDrOngPlRPUScLNGwo9J0id6x9kTY907j6yaUulXoD5fY9dwzqFewYtNWdsTVI2yqbJrwqCsCi2CLxqmgJtfgBJulkjdSoMFKbgMPdcza0exYd3XFC4/4P4Im6Ro4TJwk2ArWieRwuAzpOsIYpKGi/VjcOKtcu8N5Cy9DnA+db69yQ/DOldmighD7tgbTj1Tbjj93TfV4WZJgFK4TekK/ur2QCf6kfvXB7ywHkC2BFMA6swlSNhKcOoAnT2b+cusva2P6OASjonJxZtPRRVu0eZqZPtEE7SwoAPSm/S7VsMoxMe6UuJYuPn+50d7zI/1rTMUBCrd/HSXFJn6MtSA0k8m2QEWgALTVVqMTm4yDPp/6LhZTCLOdvM1cLBpU2TSDD63VgoUxoX0jMwHyCfMUrxlH2Nx1oJEY/p/gmr6B86HK7gAJzLpTdiVpryAtt4eOKGJGzK6wWLSrvJNwMX6G24ODsoodmwstBsUGP0kNK1jm2Sa3lpxhyLS2Bx65Y/FaU7hqKHs79/hkmChlqOeRDb7FGv6nW6pBXcVKpIGAdE+Y+WWi18xsTpP08z91r21vD78INewKTlwoEQre1RrNDmUXsltWuU2c3xxaE3KrmvK6zET+OmpDtzIZwIJ3cnhci9TrL0doonria9e2HnCC+DHWzJ8Gm03ct6yvguri1tTODr0E5YgV16MfSSA4MUEIqSEOoVewr0bZDrJLuwyfZpW4dRNqtDUOHOv8wMhSn8uiXMiafrhX936gCt3EUbsq9sh3jnHZiUAhpdF3vF3zBQCwZzXeGw/aNLuaInE3krUps43RNDFPZB93FUyLLPRLezdQuYKV3l/4kHlodJ8D9XeX8TGDhvC0GyGlYhkdIVbdJzRnhAmklZLNXQrBizsnQQbvNM23CMdTVFXHhSG7Dfmd/YOekDSMZPszR5DQGqTqvKfiXKCi55Jm26BtndZeRhy9iPq4z7qto36AGtHMcZ1e1nkBf6+Y8N00c1H4Uljgn/G0TYK3JJkaDslmoJz8I13H28YTEJJKaC6rZf78NN2bbz0PGCjxvDGK0Qmf7lWAIqZHk9+kSAceLTcTqIaQ0MTwqlDUt3J2ppk/4wzYswRou2arcLZjcbBEp34lkoOGCP8IvbCHYosxbAALMO15jIDgqbgrEqoc8vbe0BDeq6TiqGVS3fXQNTdSQKmaA1+7HSB8PExp4q6jnqYpQWFetM7Kigrck6GolYkRFRRl+I3Gj4Jxky8SLuIgN8tx3JiWbSn7eRuULfZ9AoUVB9wgLK7m6WyTrY2p8LzC8Xb3wFN6yF6T9lzFFSq0SsxqAt3g5TXplzurapFuqrxgvQ3Sgv2CONFg4bGKITzbSSz6xCBVHRLwBeIyW2OGW3ZHq/LjphzGBnNugsLsV5dw4zOWfdvzCqMFn2xS9RfOSI/Gyj9g9RhddDJ1vWUeoaqEjnw0793bsW6eOBzlhxzD+e3j1yTNaL5dYAhtlNlnbf/ii5CkakwoG1kHS+6VLlttM9wrU/QbdQ29WJ8QTYQ3BndvXLh+m8qUPNIYWm+uU3t9xxUCauOTwGIlk54wQoGk/9OMbc5XkN2p7uufMj4F5L5Visj5e8JDfYMBVB3U1nkSGw+VPSSkcNmDQ7DnoRTPv05X1gMHsMK5bvDkmUvHWfYw7v5nAjsUoFu5zQ+ny8JPQsOrEeSj15u9CFLs3/5vOA/X/j3yBtK4z5tCtHKQriB2tnaY7oQ74f5uQZSSPsohrf0ld0FIqpOCxVbgyaR2vUuzdCAdKaL4FL9+rpb6RAA87+nMOYn1/PbC0kU3tgyim7YZmki7mF3rDNGmezDyP7l2+6dAbE9ucYRkDWTdxdj1gAlBfe00X7BSbUf0koXj9ejTvM6eNML9KHBxOUM1MtlD6BK7VVASUZ7jsXbd4ZK1C0XdPS8u4Z46osNXbGrEYMAaasxYD0yMQTnwNYotA37UMakQx7VBugIMchCKvtfScPJq/BfeO+Rez8HtjSva7k++SmtmTLuADy+EFM1/9r0yLhk2hMoYIc7a419o01wKx2d7tbAYVArY+7PVQwVpXpB08jLjaDeBuULy+4GH+tES0AAN7JFmknfAE7TKX4AwspLSRIttlKSaYkSTFCLKSTtwJ4H+rnnlmEIbw67iq3vj5BqnkJ8uWgTX3POSRQ9rUE7SX7W67GhwubTI/rKQ3Z4f64vFaad25stUgNK8+kJ576xv1ZcEcuRkHhtfvDl+sEm81vIx5Y6Veof3fz3ibsE7hh0JkGyElCWI9AwoxJnu090paZ2TkfxMB0loeDxSA4QXZk1VC30JIIPJvcEyf/2Cuk06ZvJLrz7aVf0V2S8p2Lmj+Ct9ZPMP2pPWctk+JnZf1fly5bKHNPGGkFQpRALnYTh76Zf8ZibCfYqHZOdqHXhw6TCPwcaKFjkr42PBBNmgnK9cQ75oQdNHOmWuiIuarzaas5/y3n1LViYaDfUag+xRXnd1BBKv+RJedNSlkHqQXhXLMmfIaW5uO9yKckGuVBY+F8NJadFx5/2E7mbI6ZdK/hSG0el1CMhwIxidKMolaMT07VnCbao294RUzf24KNk8/X2YTJTXOsFldgxTHUUxTMFgzeX5dfIKYwy/FlziiMC1z9Rx7MlN8/QrQKeITegNx19q/sASwsepMktbHQPCWDCJ8w9tDCi5g62QS4lua/xRp/GdJBAbJO0AWl1dZY1CUvA4SlV7M0bfoPrTghC7PpOM6zgQwBilTkbzRmM20ylL2Ea7++kvYm1GwFwPu2bkFiIerw0zDaclY7GlTMscQmEIfZBEtY31OAzj0s2BGpKRwbEnl/1QOHlxmZCdtDlXDUHhfy5VgdzkNkWwFUUmTbNlNKPVBzgBgENowfY5AyxeFlD74cwEDQAqtDnsnoe25OVtGPHwmhhalwnMEc6TIu7CCHgVkvWBnWUXsnIVOahbIb25bc5R91Lbi+q/pHnD0JQwIvGg26VF446JzXKeUqXqJPHgvO0AEK3sDlG73gZLDsjlPCpiD7J8LoH1xeQbFld+zVH+xx8EuLyMTcELMNdteaeNNlkpPyzuczCTD0spgRkAUs1UxgMktjVmeXiyd3xZxxsbkPK2yGFyr385Nc6zn+l7drBavgVoYGYZ1Sh31avlConorFd8spFEzrTLKSnDVqmE46McTPewivZphm5MYKpn59GS1AN5HGBUX5yP3hKRLN8hCxe65BziZDPHRzthScIYSLVWfD0M6ZPejO0PUxG04CuuVmoOY+eoPtlCk7rtThN0rz6YffoUigyNGtumzwywm27ASMN8HFGJEGIDIg5Vj6f49PUQNpwYzHex0l1JUVGlkYmTpJcrt1Lqvo+uAk7qqVp9SScOn0+dScIFAgDxVlB19JJ78s6B8leNoOgIfSB3CfrP33/rHGlPTH76X8Ckd8BLf6fAmjvS6tFYD1Pde9CxjQwGl61x5V9ffnm8k0whk77orRGkY4cDkvNTv1CuGK3Ekj+xz+Z00AkWIxpj5p5fYmqtKogcIIcIhmYOyAavm/vFelMApTwsGuLQ0GKQAh6rjid3av+4n1VSCSHHnSZlHcYZLt1hzJ+JmymEqmuYK2AbS0GiJq+FWINbWjRDGlGdLYaWVTOAHtU0NlYfhxaTCYlN5I8/iwFtqz120aAEgSfgymON49rS81/O5DLVbPRvr+WeTZOgE948RN5JmEjT2BBlpnlztGTsrbyzbiwOMmuotC4emngOt+Zl4x6lHQSjecabhBlLxEGCraDvUn8gmZqXRz43BmxEcVh8kMEbAnTug518Jf+910G/LoLw7t0WLM5dWN7dwVj8V2HBdvWjug3WNZu+t+ReXnTF0/BPfITJJG28ecLau+vqFn+F5zHXXV+MoM/sKmEZIBH5gsA4FRHA8UEt8nMcqkFyCK4Xg++j3MyA7fphLN5Zoz/kAgNCQLPy2xBdHafgmVpxEFaCTnHkQLo5eEfMBgrWerftMEBB1HA8zsKdYONwF9BjC6JAYb1v1bTcTHyFMzzMDrqBUc3nmINB/u1HNhUNu78lx+3ryqUDA++nXPzFF/ghmU+ziuG6TmxmQkpCnDQPkFevXq1vLYUigynzmXCXg0PkGNYAjZdM5SkzAOQUcBNLsavnM+E94KFGCcZ4Qv2tZQU2JeZ2sJWlmKABn/9wToO/VW/3YLMmSaqnECzMp2O+C8Rct3Yz1uW+xSPGAVEALFfRSKFLp1bJzAQ9RHX/Q/cUSICVM/i/s+JNcDUc12kSdDP+7dy1eQwGpRXaDb7nYX0MPYO03y8IDKN5CsNNk7+Pd/1DtYl/l6rsY0OaMVlv7I0KWKBT4aLdoZHggcHmJjwBuVC5JP/p6mJOkB7PzlSJMB3u1pkYGA/ZNGwG6uBgTGkWWcXERQxzn5NRlOfugMSI49yAd2wCDICGSM1QrDTBnfYAhvvLZLInr3mrF48S1LelS0NaK1xtPS4zzPLPIDIUmO+ZP2qniI33eUvlORNtgP9hDjuWqvZVD3dvEYiK2/3Yv0XlUtdolNBEFM0E0ThWQMfc+vNY56lbAUi3OfieJZ5uvcf40E6TT8tZroEIYuXsNsRBZafmrdL3drVc0fooBC48G7OC8wgz5qtjAvpCLWw2lt2pfEvj0S0Esl1GGY/3VLJleEH3NhrcJEXIJtc491gbFnib17kxrGT4NIoygeOaHUQKywXZ1mgE7HhUwUSXIHE1Yj2VIiiiX9+HDiif4f4qH+gvjdHsH4co5RQ02ii8yN2ACDjGp8aPxXbe6Nv/pxgjJ5/21VGg6LOD8pRBcReqIOqKCLdCXDZZoeFua1LISYNUckfScwXZUkfrdypIDh2zm5aQCQiGiR510WBU3pMG0SEEg0Qu/Eyz95Q+MwK4n0GkbXk1idrl82ueFJu4Kmb1VWOGfGAaf4PtfObmgqt6EGHVAFM8LMrgNfUdJsS0r1cTZqBQRrtEjceaHlnjyjwX+lybd7uRlp5nudjWEWfqdiunf1y83KbjiNsrQd6P1vd1yux1ZcLpvP62zSd2ClUtHhqkRilhLhXDkk/jJ74ezkbp4YEe6NB18jBzctmOalEnW+4HgWx/vGlIoRhcvgOryIeS/dSfKB90tYFJParxrlo5MiKZ7leiory1fy7i8CLML8UGS+2JDmvZ1ctDd+np/IpSyBLrublH45RfZOwqep4PKqQv8NPJeObqCEipEU1zvMSdAmTEHbobBW8bROffKVJrRJm/FIAUCv3tdUesQAZ8bI1Ghs9zyheh2CzppTCKHjL3sd1yCg0Sdc0lkxfbgJtiQCoLCrS9hTFFHyJYO5UfX/EAKUMo7jLofJyB60kAd6qXIlZJiXEtfQ2TtCKloZNB+xNgqKhceKgHtwCka0gvMacOBEVQz0hCjTXL8bq3gXDsVEb4ozI6QZxaDBUMbtb1br5jxkeJMOF7QKZivt/jYQbLURzzWWeKA+uOwD5lhbPUjNrfADMl8RClKnvhgTjwa1F+h58AGeWOJF7zvB7Zo5bL+/Uh3lm1LoKYxJ2kEAtP9LEVvqYyaeg/zwpcOTmIjNjVOa0y4ZXvJLOHxRTpw+w1/BGpW16ErHsgT0rrqAptZLyQO43kPhAtF+fUuh9Do/mNphlKQg5Wc3i3kgojxBWcWVZ/PHLyjHtHU89NfwBIcR93QCDWbUFNEtF1ZV6Vu920p3djnekiszYn5whlflenRp7zFdXXD7WV2Qh2VkfUI12BMTxl9y8TDn732M1gi+4FxBvlDIZNke5jlRySwlIGpXOjees4txwR3okOMBkocJ8l+1u+1wKsXdc7ye/qW7cm6GxZNOiJGwN1k5/qteepfNI6ut9fJNjJ7BUpr8TDjnbGOKYTuV3CnI7EgABJC12Bnf0Xa6L23g64+tXBe6VFZ4Chrt6An3LzB/WjH2E9StI4F5jf3jXcOeKdC7T2fr4BdgnJ7VqL5aM1AQtXoRlhC4231NezF6MnYx2WLW0xW7bub6CWASd2irOY0F0egByi3zB0yxYjpUGh/5H1BHxcoKNIUS3Vp92VMWuedEjgOP408cMqJ5xD0qKPh3T0cApvhot8JXyOHi1bIzfI7TcqQkAv2s/2micfxUWNu37QzwhDQ8FpmHl/RmOyGwKKj7f64hNwCcYKrYBtWNMdwIwiovwzvABPX5mnnWYD0yhmBEdzPLUCfdtGLsKQPwaOxNJgwVfHcm7dErURuiW88A9Us6yBQ9JfDvbki6QNPYrpjYpaHeV/soHfiikSZ6AtWdIWwOBTAIYHd1L3QGouXBhhtb6qI5PF7/eF5IwC0e6eApd/49S+LGsFYffEONODFYQIRpOr+srXZr6pMqcQA57YipDrLzJ0caXhHPU/U+ebNZEdePWP/cpat90m0RkLN3/w+YPc3Enb/Hi5vZ3FHz31vHntT/8Pg8Q75SCFR49EDj/ELjOOVnhWzPHBGHz95jt4CYuFzRVn0k3VonbXZqjIcCRM9+5RPC3MJCBLB5ck2UqDlySU1HOubHXL8BeTUORALSNfva4Cno9FFbh2jkAnR7PflCiMqA2mUOygrtWrN1M6/lyGKe6u8z6uxBhMUhzEJUYpRH+6Q6xQd28UCkLg3MPsVL9a7EmF1mmZn+l78Qa2q6XrVrLQdYYjwp8iNKLolTiEPqEcT5TxGdkE+hw6deqDUa2B3jEeCVdvdqqhM9q5oRjwqACITDqkuZV+XpUqLjAFbUK4vm6mmmAiu9a+2oLHwL/JR7D35xf9soVvVUqpVTBZp+pFxsLgVrFic3GXMvLfNrlIvOwNEwxPXo9aezKKe0o+ANcPfG7vWorlEswqYCsN4djMOYoagXK/4ALXnZGtl/7dGJaN0PpDpNhsph3SV7rF3QFtAOKVVmkbUPRLhbGR7qEjGpuTDfyA5eVcY2my0UGWgmaeUg4O9p3htInQoJ1Ej7HbMYOvSz/ClXLgYjpYZsyEznWhjP+dIF97jHXqNeuDea1dNLJKyyRARK2wOoaeUARr5IfqrQ/r3ugzieNBLUtWkzxiDuToU/0KxNUdp65gkrwhHt3uU7U7fFMtQRLc0G6FEuB+AluF32A4CQq3kvtEOSOtR/gAA8pav0YO9xb15TTuOQrwpKtydw4qPh7eY12pOA10l0s/G5R2OcdBlBPwSOxDYVUfA2XeTtYNOjheqck7aSSlbVrfyqhuwDbcsUEaJeZC3qeWsG3yOloGDVo+GhRZBq2o9xxQVhlAN1OBnukCHpDYUFqDuUqkLRp/X+LIuBGxTBGQTs2UDBHu6MaT3BANB5rcvQg4qvfFvqmzw9O7a4SDQqejkHzi3uW2wh2e+ljGm+r/PhvAiOORVGlNKPffZf5HENHxdYC3FKqkLZsmvYvkUCzpdVj8dvQ2q949vHLiH61r1B9yJr1fDI7pKS83SS5crGjPB+JFRiBhBZvBMGkxuTzmt5DMYLkIpnc3TTRms29SLYep3yoEok+ru1m6/YOdI+MAcaj1m5mxQ6ts1BzY3vWvWHxIwxYbFKQOcoEPu8lVXM5nhTcSeVF7hZXZlKdOITyby79oc2X0YTM1a8GBQ1LpNyKInC/15slLFF6DDTm8gC7jfttqRopmXqo/wUfcNlJyFN3a4ohzC84E+x7qb2651zPiRbdQpn7D2XN8DikwkZ+HS0NVrhFWQsQUkv0G9H0Nz3Ky4Wpjs67Eh3IxpyCAo2/lgIMUhfD28oOACF0aKay2IolSIy1jmpBaTE7QBEAGLpFvM6SOc1UdZCiNW23DynxvMcFd1aYNhGoBRVcS/n3ICjqJSeqA2CGJLYMrOhDM7U3E+niupEjj+2G4KihQb47dhzqtD+ueM4dH4kE5pIZCEEYaY3j2xkhnt26KVMRVzSvWeHE6Ou/2pJ8D5qlDzB+Ug/fFF1oW1u172LQHXUoQ5lQAcGvZFxoK5YdWzgIjF+89PP4wkGGHOFNX4laSqCg0fuKIZNuygeJHhKa3BGyCbsPhV4ppGYTWMIKrrL6Sqzz1jab79DJQkNbkniL2sIQZxYOmqjct2jDJQkMPnDR7NqsbgiBEfjHDSuwtedKZPWEIIbAasGgNr90Lm+N3E7PIEa5s7jvv0aYA5aG2QWNDBmcuFIKf4jsuFobtIVUb00vDsZ8oAsBE1stoKjcf4UreIrR2Zt+1QyoDJ28Is/w2aIY8q3/pniTi1ME3Q8FdTYTXT4WQp+dZJPQPIqGeG634Wk2HqYD9jopXOvHihA/+GQx0cKPRXxbvSlKPfhKDqs5wdkTANZstZktU0qfnIjvVwr1AL5DxmzLEvqA/pvG1GrwA/vBxNJq4JWif3IpG1TZpJe8mm13lSP9+BGK59CxDlFFBhBm1WJq8leSAqiTA+oJG6GCVVSSN2wI1H/pI7lN8MCn3s+gXN3vUioTEv/QR1mTQDOeTNZTu0Wcdpta0QLVZavisIeXYAS+XqDkG7jrkSw49O8E74fmTyfdw6EyDlHywd2ek5MCJ6ZBXcJsGo9RY+edAK8V18H5Ez1HwGft+8McynKmM0lhkfW85cx4bDmpSPD83IiCsVRKnAwa/Po/LlBJis4dgq5HIibT2cB9zW2jPo00Jh7YTQ3dpPwfHOJHdBzlLpWZCpZj/SFvMSFLjfydPTkenZA+6b92tz5PGiHrki7V93btXHbe5EiW7R8g34Peq+6JdW1Kbr5TpLx2wP2aAspGtU/f1zYVv1u/djRRUORUwn6NuE9JPwYOdg0GVF/GPAFr+R1neRbV9wwHxJh3oC6yWsuK/E18VmG8+f5TXd2uv6ft5V4NXeWvJIfXtlZQYDhI2GrWqIb8cVLxyAiZn5ZqwKpPnPXqKwyq5ef/nxZFYU2wEBumRE/6CK5xy7yF7yX8n2sYuRkVRSk3qoaBlKjLs3uA4Hcc+fwAqYfIF9o1Qg4RsElGssUBb7s59la1vU6wAEN7XK59nWyAMmcQpRYq72Syw1lkL0WqEErOKnjJmgAK/CN/nrSWcduPDXbBBI7opTlDN821SBgQaaBcwiluAvFhA/j1GLW1a0q4QJJdHq7UEyvQlB0v5VYXQtp66Iw/Ql0abM5UC9+O1rkttdGC7cQqR2pV1uBOez0TTBo+8lOf6BddfbcWc1g0Uzh3B6ZbCyo5hd7SOJ36iesw+DFIuhEYpjW7regRTWFKcoP1RRFrurSHYbwT5PsieCkuOmWbX7xWcdvtWCIl0OVrlnJ759xK0RRe5bmg8eAYq80xbSUgw37V1qyNh+/t7fcNfuHJ4DOkgR6FqPhUO07RHeVvdj86FvlTI67a3brlsaKAkV8nLbBAcYbixP2xch6JBJ+qmefW4bocNVdIFTPHetINWh3RRC6mK5bDfJVo+IHvDcQRxYze7n2oW7Jl1XkRdaezpkkOlNxbNYm12teGAtuEmLcNh/gNpC1oqigJ+Ggv6XZchpH16O+ZCVC6eyumdih7J12L/J7nbDNkQHtbsRUzEj46atehNHYeoPUU1BfDrbGqZAZBPk0HKyVhs1TKx0ZupksEzJnMFBxWJltKtD9A6cnIBuLlLOZyrnthFAx6GBNIENOvzuVW0NzYfeJXtdLNePgVfoGHsPfFyo3WrccJR1lTaV0y29DCepq0e3Xis+If932/olbOrx4yKOFlXKZa15mQ0OGzx2VrHoG3iAaZ1R8TsnRAiReRvfKtkZo4A2pDg4U3FkygRVx1288iQTLFsYlSKehS+PE7qWNYwH2jDQiA2Ng0ZNHC44UI4c7KLq0wudi99cQQvbl3eIuomIvDn556AfkvGF10MvuIrV0rq/nZn6Brravyvb9Q7SrWZtUKUu2wCZwWnSvylfOttMF4h3kqJZt20UTb4XIyWsO+pixBG00R4BpJCAjpagrKwCWuCZNuca4rtAirjZt9hoGd9Olylgw5YWdFWdMk+MM2JsErkZ9/5S087v3WyCyXFeDOp1YE5dhyJ5Cbns3gjP3H+IvNmzDDmMbe1N0M5WtNAr3VhTUD1jc2/Cy1FVMFszeR+JP8JzOrONImBDd2cavXv53+EjvmP0rHNyePcGnxh0DtjYUMQuISExCaGzz2nK+KKJLUp+RG39ARuZQo8qfMnljicix1aadO+0p47qqY+nZmwaX3N4iCTBXF/urBsVtqPFZgxrYmNvHTYFh2aS4yH0PI/DceoRjnGpPWI5ukRs6IfVulgBxroOfC7sbCiZ+uuhV2DRPrIPW8tL9sUBce7bp1l5hyGpvlFuXuJp9jvuOHvF6anh0nB6QpWHDe+6l5vEbnFGzh10xN8fkB21QMjj0/eAOiZvDDSkGMFeZe9IbNiywAYk0m0dCl4iUcLh7rN+Aec/AzeOenuT0ZSYbcuMKc73iQHsGoQ5qXuikEaQiMfsgGGqjiSApQtkF+cWGoFIZOU4wKNIWO81UcOxR1TF9JB7vrAkisCLRWztccJY5sOH/3U5HgovXGe8q7CXCEhsdnrW+TNmkIxnXnhm0ou/cWuHbDdR7c8+bN2wwUfQFoTMO1F+PHKkHJ6+C1/iA+YZxsNHiErGn4hnaY29rUONDI7RfsEJT0zo9etVqPfiA2UYzer9BkfUXiSRhmkUDS6cwYS0PtkR8r/2uVW2AbGgNNGqDe37vCNEFuDy1ZVzeYRSQrkXK0LHOF88OOwA2aJKgDSdsr0md9JVkHX20RZFCtUOGCbXJHf/wpYJTARK/Z+QbKcYyEDRgI5zxv7pG4SgnuaEGUJ4X1wh1WnKqQE8T/aie83dLIaF5q2tULb+v7vl+wzLmuG+QsnqR7JpXmmoppvcIPtyOZWieGUJb8YmwAW39DvwtwaZHAHt8P2eWOvsO51QrPn2CNFP6FhIzHg4LZea8ee6sjLyMwKTpcs6SNdEOlEBUQck+7g6JYpcnsHYouCkVdAQKF7/n/be2E4Np1howmLbRC6n36RBR4CKK7RIBcgV9AJniRnz3zUV3wmvTTnbOt8i7yfMzJ94AaWT0BZCvja1mnKt6MSbcYoVNv1ZxFJzkPksSkQnWGXpr2tbAdytKAu4JtgyIKNNlBQH4n7mK42nVZpPXV7EKbHg7bmudhDWo+2QFguW6+x7m3W2P5WG9meuG3kDCLDlXv/l5s+xCfxzpG9UKUTll9jiNaXxDtq/560vK2npL7IHmRiR87ji2iTizFv+qm4AHMK9o3rDXbEtD4ikHfXuUdN9UncdOnlU+8iJRy9iEK9/0iHHKMmEV3k7GHuXom75NCEOs0cDWCqApmiwXyc39rB2lH0jfZcxYuaYKtM5jlhk07z+nW6IK89m9/mAkrgDu5efEQl2/UVjXQYRbJCTOPPC2tsgjisdCLwfCM51Me6HpcD9Y27926hs+qfCqJ5KDad8yJlL4EyxoC8Tqo0vMUWkU1gjWDU9Zc9FKBw2Odr3/x1ZRkGIvFQpsZH4N0p+9wgnHFnSS4HCdLPfURiWbMqufxZqHu+GpHopUda8m+Y8OxUJvWyJ0nnZTJY213pONR5BohjFbwS9H5cHut/PRwAo31EEIKMG1LGXOH3SfK0XQa0XM4IlOBKU5wv02AEO68LFmMc3tDAo0i21hnRUMTGt26QK3D42zgmhWoAnRpouhwb9dUhUnQbV25t0yfv3kfsEUAibNLu6WSaUOCb5XnKRba2mWJdUvNQIVlxy9r/Nq4dVS2cua2ympJ8kJ1EV3338waBeoup3+O5ZUvTpPCgU06HHqF5j00T+Y0NZzw7h4P5rs48mSr/wznRUQ3Iqy42Xy6H+p4CuBuEP3bhGHelB3KQD6utw73FWTdygB6u48sqDeLGtJvMbtQACFPStjFMK+63DI57AG5xAzigdj5/B1aY8aD0+8UbYBtIthHM69IPI6yTfpvSdAsjJVfjiNkD9jf2JZ5/riPQb4klnF38xA6BEsrvByuPRNbUGKeFsNHVAt42dpZmIsIBZ1m+8nU/3dW86GCQuiMYoijBRdXIazRJN6WX7qJb/reQxCU94Aw43OWvoiYa1ThQk2Gtlt+83iFHKTR/JU5/Q3Gx5NOp/kYmL0HxQJBpCnEhF3e8hGYzoQOCxr4oH/SYldUOwGuW55GqNxh6d/GLwBcFDOFhj83Iqf9RB1zJ3vLDIk0RiZnaVDB6FoJ7mgvPBzx2oPFnclhBNgb9u+tFJB+atTXc+7+/KGnm6tT50K8UnhCVvrszdeEHvA9Q8v6a/uc7SN9rwFtU9pQeGneS51/9/Rsg0Paqb/AMbem739+rvi9udc+l1WOaSjQfzw5Dty73CAFHZpsPj1EAFnguoAHQpCSz4WUAewE2ShfY0XKRseP7Cm7OStxPyU+gQyywZ0ut4H4UQdf/OpRT/E07PUM5N0bsTY/yi/XRzRNudmi27gFefkF0V3a6z+L6fB5iQKLf6P0pqEf2zAyZdab7TeAw0jcfoq5G2neR3YQeSaEQzfBeFHHSI5LiAZcldbNFDqKXCmOiiF1P+l8BTlwLh4DqraZQobc+YEdHQBQZRu4FkMqvo4+oU/VkfS/sys9xujYv0LYcXjvWg6lvY/CqGrupnVt2K+X8mIZMqbL76GtIwMMlvHtsVwqqb+YHLUCEG3FtXhLYVlLKzNKEYS8CfiSFi0y9QtKi5hMjDpn4a9Mpb//RMWYAX8d4kL0GRYRTjzoHBHVlD1n39bcPzPo9QMf3AfsiM/7n9l5FgsJ0bNVmjKu49sVJ+pYBvqtRrl6UISfXLm6dtmkBdk5qlWss9adVgulH0wYrz+3eiJwsX0w5oMRlUd6VQzmRGPEUeXTGyW/lQe2UsaX+NC6IY0Gq2aT/zD/CEgsbIDCgrO4C7Z8bYjCFlYt+FnOer6wmzvFCaoVDQs7hhtQxpWBflIzGm/DjHefU8DsK4gPF4q99avLKt6Jm5RHrGIadENO4A5VXUtsidvI2RXRiIhIMuMQXdXDTwt9tUj6Uc4iBhbmM9fkrlYepu5kgUJGpP6rlzQRCYDtlKuTUIJn6VXGvuip/3kNVR8bbZCasOCASeVl9fjOm1VHXCeF3ofBuRBCOlIX2Gy65f2Iy9oShSAYqpLZ6VJ2BxJE3EaaFXak+n9Mkhaj4JTceKP5VCIixRaa74IgDAu437NWDWO+A5EUx9hHR2B7ckgp2fgK/F6nRg0OmfhgJPsJEwPoK1Miw1zhr2NywwG2mhYMYR5dA9JnKs3aEUeYnlyQS/iJsdl92XsqEjEuImI4lj4lfDoS1h4F684SrQUVkrJ/E4Y/XfODnYgZEsRGSIttf+smqEt1rX3zys0IrvxjTDew2+xQt6iKrRycWJxTRtTnWONFTIxTE35FhveF82XFwAnoBTHZUZaBKpvo1wOQUo0/AJ2erEIO3zQaBKLH427gheULAzFSqurXGsxs9VUzWmzAb3AK0sNwBhxCCyjO0eXFMiDYmi13knVk31yVCMplF48uHP8S2GGcfuhaLnmh1wcQTpGMkS5kVmFw+1iZXJN8Gu+D7TvTAy1aPXxUAYmetqn7Rbf20ViraRcFlWWtT5p+TMLGzNvCfoYLZLpwmO04qbU465Kksweoe1mW7U1B1ZRglQqi6J/0i1iemosOAj1bGUUYsR6fIOj8QCiA7PY8h0w2AlQO9AJwaO6C+zzifEAacIxCgzdOFgJF162hv3MhW4CRdc3IBX9CkRJRrwgxWuoxjGofbVS5JZXwJ0CFawTWQxWyEL+wavfavThxPTi9cWB+F5Dzz6PToEvLdf5G/3iPa2wM6vVhdqUax3TmIX07N7nn2JlCcXjZyUduLORAMqj9sROjG4kb1AVdHDi91mpCOanjIQOjKqhOX89VTH663fQTz1tnvaiiwRqr71bT9kI4SQvvSK9ls4EpW9a0vauahLUnR62Qsl0TBK+ip+7on9O7Avw+dpQNyjA2ed+HV0jE8gR7lZjpzeHvc622lOmJYO8lSrF8+QBeZXmQVyscG4zt68l1o1sN5svfLh8Tm0kZ0HSSSlieOzid4w849DeWfyrx31V1kGyaeL9homiiCHkzpamyC5wy813upu2O0GCoG/jVF158LprzgrtU8SbPAyAgJ6DSitC7sZaDAdBwFJ72oPkAjxy6fh+ynY3dfNf7k9B0B13X/IG8Nu7BxmtDlAVNjpCuYnbiZAbYNayqIbS3SOF/HraUJZI1mr1cXYZBiwOthpwGgcMfZwx3MkLGy8BOAkfikIyAcAqRlyXgINQf/KOjty/uIawOczbNkLV0ipaIijtaE0/ELk3a2XysFDV8cPEVwjvqPJSDEvjN0EiQUlEsNnQmsqRauKEhaHbZoFJkmp3bTTygt3B6cL5fwT/ZGKvUGgMKygTYohgR1lSeC24GN7Opbb10MBPS9U/nLXLbs/friK/txI6p6zzKEQ11LQFEgX3LSvJXiepNYEW795vAT6o+3vkmx9ugtIz67VJplimFzZ+nQ5PubFDtxVHvFaAv+e4vgT09WYgzhr6kt5xE+ulbfpJ9jq03RA/HF4S+buG4ktv39PvnytGIDibHs5RP4T51Jf0qkNNXQlty0hFbwsB9VOSKAL93b8lBAITXZ6pvFOkQ/6ZkVAJYPO6TFhEIIFwPZOfc3n70F7LV6/iZx2MNKSap45OoOtP8NxYfO/XxIAnK+x0HpJr1TBKDHWkAu1zhfFbLOntGeQQO08r3oXb0lTHldZjO5f5vw58NDg89BHVo386tDIigLWvLUPOi7+PAKthCyG2WqCrFOWxTvQ5TXsz+Zq8WommCpM6zKVOaQ87nWo8aKlPBc6wK5dhdLleugRQ+FFGawaWbVucXOg8jUxakUxxUYEll2bQ6E3Ghr70bK44I1wW+lnMyg8MFfwlRA+1zIDQ76z/OexttE1cFm9n6B7PAXB+OuUjgLMiwwGGvR61Se3uR2yJHSq1QLwBUCMm8JXXpWf9VRzEg08yCpSugMQ2iVHuvyqAb8RI3k5AxSBySDHwYnVI80opZ5ed2Y5LWen5O4DHFb8ZGgHXZJwynecq2cw37IrBB/GsPYQ/vPz3M6AcN6U0Ann6znxat0jkFRBMJuFk0fdFYR2Xo83QzAtmfWYkxFjetXbeYxqJwe6x/+eoe+jjCGiI5b5XnNyQFLoQ3Wrp/NiHq/BCqYUyR7DcOHdruEXO7/CnqKti4AxjayTEXsoimS7wgTRmByVA8G+nxFwoYngTDHYMzl+jN5r+wIZz+OK8LcF1Mx6WfdbOkwyps9Qd1HEX7tA/UfO5SakEx6DSNRNWOXzl64WHR03iUXLWEF0TIw35p3ih8AjI1760KvFRVA+wLSnT6UYPFEOu3Ewpg0b/4YcWy34f6aSMDX/cR1Qdd3NE+D1kwe0BdrkQjp8y1Rwx7zlBokoqrsTCVxVJaK2QhFP2P4JGAm7CFs4/zoyCR+qWFuvEUpceqfII/GNpUb5603n3TM3a43Tb69ffAQYBvy6qdy5gUMGAS9nvPERUfGe4rxlQqci4sEDHOM3vhtvqo+xcdKZ9BukXWBdBGD0NAzghvKSF+N7zl97zKjWyzT0STqBgrc+jWQkZwjIrM9eMBqLcRCbi2aX3w84LaZO58RLZLDDwbCA85kQ+BkAQG9YhmfDr15Yu0YwKPbuVehXkGVHJAx/p4tqWQTIng22hvPE3g5WAcm/C4x4mjBZwTSdysTeEQAWltbC6vLD70z+xoLB0ku5QArJu7w4ttfh5YpBNWSS39Ww+MvjtSRm7Y3TEG4NGdc5loWkZqp8bm9+heXLqfahJK+t1YbFE3dN1cAdTpjYNcNot2Ic10s6BbqRAZzbodqgpBVbJFV89vZc6zQ11G61NW8/ITcQc0/AJfNciwFc0EuQDilAic7VxBlP2c/rI/WkgTK7L4hYdLapdQfuHpa6SkqNFjHG2qdMTS+GAHW2YrP8W19A9TdKRTjp2Y5xxBNXykuHRunHBiPGSndTKDGbii7/37ewQs6rMTqNJSVg8jUYQcIXb3M0alN3IAWveOSS/62D8TroOPP9KhEKdLeC/CcaML4+2ppnU7HJbS17U1z5EiTQQ9zccBlyM2QRtjIZjXavuXEHqykdqc4a30cD/pVHRC0qdoTEi4mwyvjJ8qMosXLsMqO0L2/0QhsNXnfRsQa8WgBRnZ+3fVQmpAI77QhjembP6mvCRggXcGSeu8h+kEbE+YvyVHVCSyIq2QINHTIR1FgUZjVV87hafLY1uWbkx04XtRd3udSdMPskJ4O9CH0ybsmxI/5FJg785G1goZQJjI2NxV9YPc6hoikqQwqGYMSckVmqm0M5ypf4rd/ZdaSKwgpkS5+JGPMdGDBBsDoMCLP6uNQ5aabdPtr59ZeMnA9i5gvAnhU1YiVCprpx0HdoDWKvM8MUUsk5or59ZDXDIpUX8PKF6t2Oq9JfmvbFRQGhIhIDACBG0reb6jGZnyMcg18j+1R7jxYxXWn/Z3GWFn7yyIriHILGIMI5+RGViSxqf+clUvNNFw0j4sq9zlP5rci7pBxTEPQ11jdTK07heqWgXzxWFXUCbG3OGHP2UTWP4ciyAKxpVPXeHLvdKaFGeUJo1kxT6aBCo2NV3ojC+8YOwSFIPcytnbM2Sq7YB8CY/851LLcjvaemz7zQCJ3VlJNRvJTh1qyLIsEyIdK9RGRVTm+sqiGtGsWcH1e2okIG9veIv6cYEVf8HTzX4rhAsXCsNEiJxQ4S5kHVISqN32uedAa/08Yuyi+L4IRJKac9O9Wsq6iFIbVakHgSf3cQYvzd1LfvRMEhg/Jxh0IPc9XpLs2eowLp01vk06zVrDT7CcpmXoWva1BAOedkh/9XWv5RcSU6VtB5hlvk4SFqs0lnorH6SworhpTt3XIg00Seb8tEq4B0xtx4PW8A6uytvxMx5lbfeTlS4qJohS3VGCcjmp6fWI67HiiTtpQIvF5Qtbv0xqul8HYDRm2NJ5Cvp1eQ3JygagvLKp72JqV5lVNqcYTdwVrBUKW7dHvZftvSJKD6bfCSRVAcPAgr/vRqg95MPmbPuHjLfpX6kPmQE0sAbhMprup6JIuNbpXhufkuVFxSWCKCUwCS7moET/65xRUR8MToGucEwoL0FWGpbgYHqBlC6TBSuZz585M2a7frwbSzC5vfVU1huAG/monbsp+l8Bl5GgqSjcTiijoCt6lHM+4w3vJGVaetTwp0mm9cUXRzzX7MX1oh5TOI/5A3NGHifxgHDyjRD1amlfz8t4eJQUJieTKHWKwhSxII1g0qUDNnhYweeXZmx+0f7X32Wwzyp6vLQGavns7V+mXvU7+dFL82m9dflAmNgGj0/WLRLy8z/8XPnvUWy/yq8t6nbTEWdwWkQlcxMTNmy47GLghE5cA358mKkl1Caoq2ktANV/KkT6+tt+yJnW0RO607S1T6yxiMxQrF73cexhGRn+roU2eq5vma53XTtSb7pep0gfknilo3uowKBXI3yf6UNRwBASCEQrGvTMbBV7zVpBOMrEp8eKnmaF7mu7NsqV4N9xBAvAvSKoQ6/yS2v099aDQDhsbkMgXbxILMnZoww8sPlzgwv27LWHEhQVIiiRsbTqQzL+N1ey7zB/nDiY5CV6bflMo7kUxchR7WZlcxjcNCgqM8RjLMN9YfFYjovQ559cjUTLAlkK3Q737/IqjCy0T+rSRz7U0xunCdSteBiuFS53QlD8wp6ozFmizf1ZrquT3yDPJBUU7chiLmALt1Gu2Njh/OsmuBUVHNiK175o2GqNh9hXbPERADiLmNuQUdqGlf1oDiEHRjrQiD14WaHMuR5AW+VK0WHpRNocnqqWtxCVUsUBhZmQdDg3JmXO/nIR/reLdFbgbPC9KZQqzN23lbUIQvUZ3BQIxIGj6KIL9INzC8GWT7DLbLqoXhvJyeElIiaJFZFiEUAYl0cvhthLF9HMAYlR7GRm+lgydwz69YsJtg8HmKx0KU0CoqcayMt7WgZNNx+wzBn0YjmFcifzwtjXqoMQBz/b9ViLDt5jPEQqpYXuBSGwvSgLW9gNuEmt4GABHQ/955osrBrftKtnwpjjjEOS+gflSvBAnnUMcmidb4KcEgXQ41SrdyvZGCWx77ftPhPcJ6uDSvD7Ta7wtv8b/3TICz7oclUO9otZdwov3QLk+w/remZKVM+DwVCzzqvLLETd/JTLvGOw2kTAELUtWR9JF4WIUzJ2hsT5UR8qu4z0n4jMtXLNtvHDJiC188D5jcv6eGN6bR00l4r2YM3k3rKJNNI7zkOREQOFOe/IrgSDXKCImxT3zynvY55RR5WhHsqQl/bIWVr5agnhOfTwxy0+0DszhsGG/qJDOn938iELkj9DTQs1ZC4YL2Z0P/TfbC8z2lzbMOrbd+aJpO3hS83I9tToApQT919kY73yM/hcP4V8qfOBnbeX//tXPhMP0jSVCTPFVzMg+WiIBGt4VZLM9Wi9jQ+IKSGkJqduVePvioiH+8jS4x4vuchplQT9hpEzrXxog2k9fEJrInDusfxvt0dUpaYkcJzcU4sx4sg0vdhGEh6PAm7yj1lwv/nBqxVHFqBK/7RU4dS3n4pAxlqWYrvQ8Lcy71xc0d+dI61Q7pidu1/vJxPDJy1dmWYDp5+qbJtyE0ZLgoDHjStDou1Gr5Q2aaIeX+R4U0AlavDY8LCRaYuoYz+dm2y1RgmlCIQuXAwQX3BHrtu7s+pedKAZM7tyJFJV2WkprsFU3Ud1WBWuMp9o6BZ+xRsS5TRDT6d94SdRnNii9BQrJpB4S3IhSf3MOnCLdtrP13R4b7738ECrP+Q4BwxlJjVXojJWxD1mMqMt+up3lRUi8G+LVf9tG6dTB4I7PtifeWR3Q5yvAIIX6xcX6b2cisk/uuKggQNcOCR+l9wz/UsxOnjAeGxqBOgVqNolVM2yKn2QFv+4Up7AEeCy3nwhGrCFMyAy6tSSD29ejHRty51eATK5ZQBnjMtmhfHq6yeDozTll33XaBdTBSbaKRFvVYnlUWyhwbsMBbkegNNqqYWH6S8sD1SO9kiUXtwnUeYFTz5oyiogSoLmJpcR7yoF+izXF9BRe/EydMrqIZdFt2qnpnWqoCFDxsaZcsbr2XLimUrNmJLb0ElmcKQ0rald1Qie5hycU3oRzkXKhk9u2izWKonASAt96u0QgjwhVXlin90sw62IhNagLhgK6+8FVVt0TVbnrEDEgrVeIZqdgmNOnuYKSPN2AK7hze0mRZhA2Mmq7/WDGwQRJ7LidO3Rh0bcV2MM3rMWfG4Hwd1QVNVFWPT6uTbGoXQYWc/YEUllrTgsFaKUAQV2cIno1jeRRQvDh7sghf9htAk13XLGGQTXztNkD4sbIFlzIdqYkh7yuapWqSMmsmJ/RyopQX/JNNKieSZOsx4ytkTELoptZyKcQBHuhipuIOUTpSfsNwJQQpmLS+Hb3P6BgsVxeqpvE+4HbXIXJ2T2VFS/ySKQcpukNWDHkniOLqVRXDEoscwh+EoMhYX7n9ZNnN1ZGht89tq1tDhbgEawdcAwUIWiGjELyUJROBNdRihjCXVPuioY5VSs0YfCJdEXkUyG/ysq6RPfb3/BYflHirKkraUsOo0V4tVvdVjA+nef00H6BkzjnPIdlduNklVhZPE8isPTeMbN0yfU8GauLVdAGT2ixeaPrThwULwiLhgnsMx3+gLnRB8xJ/BrT2T7KuoZVHV5wb4050C8L/sgP4rszPwJVUxxciOR2n9//p5jmtF61sdT4hhqdQOSMq/Y0UQ9AryO9h9h3oubBBe81zWX6uBWUTdwXQUy3SqM6Ai0otBiL6e2Sj2zMdJw0fUHF7boby4Z+jMj+PqbEAJBzsZ4HXwP2U55ZkLxSHt63fLAqheIb2IgQhnrv4HvJKnvGm/6fhbyf+hfEudcYB3rl5RpPzXvvoUOepZzP8k71l9kj/a9npX6xwSrIlUjn+0AVXp/CQNFYUVJRKt3EE6lgW1o6k8CSlU/pnOmNrYJiUC1ZosZ59OatuF6Fta9XcxW1PNcNr2eFHJkuVvYHEn8qZdl4aBhihWGUmc9hG+RdGWD+/5V6tPN7U4p0h2l5wua20GvQLyGqBHJZIMa+sIRIkEbdNFY7X5gdIG0FcvnEiKsclvPwvMuuK6aO8sl1QkDv8Z3WoGxT2kfKQxfNkOneshad/Ku4KlSDfdHHRLb5PokQ5hspz+/cSXr12n0EVkFC911bKiUiGM/m3uvKCwjxyMEZ7DAgKyHiw0VwGzHKAEU3G9xN5hgkE6cigYUnbkrkPKkuvD9WS332QbCuZboeKYESYJSG+biyZJoCaBMUcUJrPYpHd1RU3PXtRb/3MSKWxs5ZM/qvnEoyuH0PlIgPTy4dPeT4iPxNbW7AGfQ2lgTln7AlkTkYbOWtmcDNnbW3lKQiAQl8HQ/WBPNqOyXnrx6cxoefNKVEKxIXNFai+pxHPkD7w1OE/znOQ9CPjVyLZ6fbx24TgER6pwAHXAgOqe58YAEkB2XFynYh+yQMHcCuj2CVA1QOTHT/c3Zj2TkbCA3WhmXv9XKoxZ9MDRsJUTDaorGOPLOKTjczI1OEHAuPEGWFkg1zqW/KPhB1iIvqjbrOzabcUfeXrOuMYc5bZhUGAhNdEDP1mCmQdl7taf2vPWCtB46bztvoa1gyQ9Dv1N8vaRmgTzH7GAj21x73YpV31hSM5/x41NyDmfiYOSDzh8W/DzRU/kGk/d10dV1f1F9uCp32zx/ZtbgO67nP7ujENdGhc9gMJlzseLaGZdYaokOHqKgcMYU0LIHd9sBinpn8VcxzFtL/JLXFkOjkw0Xc21okyYtDPZwg7m1yBLVYMviW4gC8WDQ49uoAIw1V8jYOWX6/iPFEB3oGSDB6oOaq+glSxIiKXislnrO9JmA9nwd6wcE7XHuZ2Ci/8IXrEA8PgvPrvKqViJAe/sGyBuVCjCDabKv09nq0D5S8MgLdvon8eDk2EF7h3whonbeL7VQI7zRGOMriqP0txnVyGw1ybuwkXgA9PPGF8w54bWdjA53gHxV0azmvpHx4yP2kqiZuu78NE33pzdyWJzYrqeAznXJvq7E2ZkvFUjx5OsM3tyPrn3b16oUGiCrxpjjehbn3Cd0GWdytlsp5fMauIn8TaXGNBCCSOK0Mf7ExryG0tT76pDZMgtJS9WK/kYKfed5kTaaFGzkKW9bw7s4xTAoTXCtw1t+xUmuOrDkXeyHoMB1knlLCVxOEinK7TwafL1ny2d7WumHzzPikV6pw5WMv38WQ0Qwn72EUn1dWdzmGfu0957yX17O+dj7AUFPc3/jT4tTd7yLjhjqT3tvtqpas/ByL1t68tpMuD4Rr9y/T+vB8m7fgEA9tJbI2Qy8eeUL3WyATos/soqlzOm/kH/FpEw40ETTG8BnAgBnNBtVlFnYCPJS7hxBfBcVHs1pV8K+3ELsg5QJ8Pxzsrt4hlhHSvM1+S5kuJ1nQzrsbI1CofGGtirLjF6Ch1nSiUzB+laHRZzhRQyCKCZ4xSvaFyMniiEpngCjDcYXuONNMjuzjIb2iDeBW2Jek3ZzETljdPtO5thh72YL+1IVRW3OxXWlq8VuFbQEoeb7QRavpEND8JvauLQBT9BRGwrmkAhain7HIppQh+gOqKbmznZjPHyGneU8GYfxp1SAzXy1/i9GmWPSWp3MmCPm2LuHmRpv2GPr+7HCE3t7N60qpbS3ZJDKjRJqdKpsnWGWJZ7MFTS/Y1B11i9EPIfbZGpLNDIlRNwG8yZdqYtTXh+LBfrW97udUJ+0qxIkJshWymRl7D31hMp9P8xHm4S8Yi89SG3aWfUDLX8MVNk3iExLKf3Qm0sICUBd02L22p68ACP1MlHlbt0xzf5+GV67nxUR6MU1XrlJh6PBuuuuY6fRnztz/LodUn4h49MUnAvm8rp1WV3P969FTh8kcUm/Khovgq1u2z4sk7y/VCXrWWeUSne9tZco3GHJNq6qCq04sFLyTmMWdxt+LCAQ3sQE+tD9+FacaPiB1pIGGcY7WyLWfKpN96iD3UJYUiFG+2iPrvvvFXa70icbQW/jyws2I9CuqhpEqsAsmpZH/BSOirlK2cW5zSwD8ZdCswNNWNMTpRMUy/AI8T6FcC53Ktc3rEK5vU4OLneOLkjyOR/9KTxmCxIrdDwXFGS0qGhxrtewbn5t9RxdgqvruPjZHZDa0GsTJa2IGd0X3fff+0Swh0Mp2UZHP1Evh026ccMhMcSWwexHJ46RfGDx4PInJdXhD7/7Nlx49vXHkKW1CURvRqXRYfNH1WL/zezn4K45jlLSkPnmVglWVqJVYYjDW+FqHYO5Ndn1CQo921UG10XovBQuW0OX2B933mnIln/hZUfJP5/iQzTsUAsiTfd0zpjSyUOYJ22wDqD0XSJ7NPT7D7LVyr4XWzP/W26vLmLN5k8E7UOgmu47hlzftPA47yGYPhf5YBfqQx6Fjsmj3HPwpuvDkMezljIwOj/d8C8WxZtRYB+0h3PEgRzFzPXFJ1u4PhgMxFTzCLnI3azkLuKD6VdP3TQuK4EPCi1HL/I7qoO3UFfs4lHUCj3W67kUIpHZ+ho81LdCR8HPs8oVQOBa+LIuzF7O9kKitq4fBfy7qRg82cW7eelSNt9g8gtbUm9KEhcjXLkUHrk0UBC/H8XnVoJPNCuTZwniuahmONA1onp96uFd/Jp1sIMm3iyQpwBx4EXaCJFvTdm3U00oAhSgV9NoHfywp2u43J80+L59gZp2zzuRKM5KRTL87Mxp44GvtShqFuTvSJ2YMvBdXD1A40OihJLlhU6hyImy/FZUdcv4OHbKiwKIH5wYJThwnHfYMK97qaX+QPXhWsqPP8FyrzBHT3n1Oqzj/zub2LKkZsb9yElkV3GK58vLn7kLBo9FSnxeJj7SkRujnMoZ683U00X2nqcbRj09HK7Q5udCaI1B7VFFX+/LXcbY3e9jwl/3LIJrRNEWLFCeWbNC3SW6wsqMQcZAmfA74PTo+8sMqeSdKmKJ7JdtFxRSjQhr3qkIV8/JoDxzZ2Rp9WXQGJxcn7a7vLn+6o1xYUIl1RfU03+Ocm2uo+OJLYB4SI6+yoXQdvtoVRE3ftvxWd+BUsdLcSMSX96x2VfRxoyOAetYD3JJSY6jhVothvVHrj7DhUNfdIv0+hU9FhmtBbkTdbakwADx6GNljpMN4oKC1THlPm2ZGxACd/md8ln/KZaDBRFi4ane1gD7vZE+fDPXObghKwTEwgb1qaoYeI04nkmdZZby6tqrGVjAKxiGxSH12G5tcVZuPxdSAs1zPmNWJTu3/0jTgMNE3O81ZVm4/k49ptdu6CuwFgbTDVFszA5N7FtRKGnndyUj/iU3ltwVJidqene1LQ7L4u+tCw3OaYm5kGT3y+KPnctMGn8S6akshIy6e/X+L/bC3fvDmJxIs8t2eRXzbsjbOzaaHypSB7bIdNn2/3IOGG7c03dBg+Uu+spZxaPZ7i2Qrncnt6KXBJbiiyo9LjpiVdiANhzroPCZSIQBP+jS+Qk7dl/qNekksoWScXpXYmkYPwO8yzxoYb9lXKWsMQV9sb+Bu31pFnCFmxA4Vap9Dgias6aGe1tFJPoNEBQvpfPQ5pGsPKrGPLwC+BbcFDMsRhzPOY3kFtTtfJAMyTVYfe7C16hF2cZ/HV02DMdXKrCN6l3kmc6jUXNl8HImlt5WJ+v2mC9qBrGNnS07fcOA9Amp7tquP4dskIwg0eUoPEgX2+ct6TDCjBNnWxaFKndh+ljyhCsKVJUM2HmXwjF4jHifoTJ5+3pzf31643PF3xek8oYTstZNov9jhmUBSkvdHtYdTIfkbTEUOVS2eLq1Cq5beZbr+ScHz44SdMoVuGEekHA/2Gwl5+j25g2vVs9iTaWtwcvPLT+Kgbb0e9Ri59UgK28wo26rjRHsXlWQMMU52836aSEfow0R4jAbuMmCUw1ZPcFltlpbtBJTPWcPHHlVDMFuePmTuDZaWYXNLzFttKhV50+RslZZwS2EVN5ICx3aE1/s3/8mRJhE3wXXERyTNWQ32kqYhvKzaIqv2Ia748DQKdCjF+FzydlAtLLNXkADHII+vxW0MpW4TxwglnXQsHNmX8jFxAux9d6dyzsWc4DLsSAUf7dkl/2hXk9gDhbM/pcqp0F24onckvMQyFnKQ6MaQWKHXJ5m1dHfZawqrkTUisqpM6jYk77dSFy6hvMKR0xU61m9nYdskdhAIKZmBRMGHH7d579AW4U0VQV4TAW6jLV6OaM+3KTR/yIg/Enm4NCK/LFFGphm/GhQ3knene3UkIxc/MfJa/o19rW6su/Ht/l7txU6zkvoH5tnjIsCpbKFR6LHcPVeraryr99B+eQcTHsTslN7wZhCQDmCtjk0l08gbvrwuKDqa304JgP9Zq0SxvvEAZ2iaIe6qrKmw5SqqFUpkZJeLuD/Qp7YbiUP3KjUpwTOyQprW/aDM7nQQ5Ib/VGRRUFsVJG5/JuLJdnjEoVLRMra18wsFivFDdyk7ijUPye6AzKe81wMjYyxTMf6Xfz64VRlbhxwrI0oWZ4Z5ryN2c+7/ZF/6rfyy5LISYMPMEHSof/kM5zAcLAMyCTdbAMIEHv/zbkZNaAAFpXOg7RgX8jq2X7u0BavyaQ6wYiCZ8/C8RupJ8jaUGJtvQTegLOGvifgpry/xT5CoDrBHe9/CbIAqrxRvuZqMtzVlaRajKgJQr+jynZlBqqxh505nNIjrLk+O+niJrKoeM4ges4DX5Uhq2uRswMacdY39bh8UC5FZYUDqEV5m1B0EnWYlJZpxKV83M3qq/53KdSYxAEgJg8/0GK+eEht7Dn/NuBtoc0tC2R0ckmozuTwYC6a4VPRpheWK7ocwzIrZl/zvs7UHY2QSYI+T+BNTeLLTKZI5/e8i+k4blb4TfzuP74C8S57UlfaN9xGjLioqjRAjjjS94IXCi/IABxLWvyVCK/6K9XPA7Qmiijmd41nvn3Wuz2LCmfsemssH3yNFEsCn2njm8tg896fhezWWtxec21r3pdXyhIItduQ4gaCdVygSQbQhbevwHfVJ3/7/C8081D2g6yyONwGWuxVrTydExxeh9HyDvtZEpkMvzEAVFMugIt0s6pK5bUZH46aMEs8MxNTs0D9C3u65PKuiJ7sKdp7XQ8sv7uXeaTJpcKzQ5alhAMPUkqF2lVLoMxk/zeez7op/egXCbKg6CtKeMJBd3aSJ9SqHmn2dUEQH79WtyuhqJYSJc5p9JY43Ohow2y2Hqp5SFbgv5gwZ3p7tNUxup9IbO/xlrVE0u7I+R1kk86NdRnn1HRO2o7jqorcDSfaX2eaf630bKtyREyFB/KD3tIdqhoVJAFAY0DBvsf0AqcLD4GpUPYm5YrVPGkd/sfd4XOq+NTMrmAVeA85M6QGDPxnfDFCUC9jYYBweinPISU4V0fHS2fq2gzVM9Og66UVFzs4W0Y/6aJJWB47JPW4hgsXLjxNabltkjUXeRGYkszi9bO7XUtVMNEi4qKELPGTXYhISxGWsbxnFUUOE9pRG44sPqz7j6C6Hnrq6EYB2eKYzIVdEN2JOEc1HoHAcfDWbD/Y+U0va2sPqBVVO4b8nYTcAffb8NVB75lmdxd2I3FCUg+An81zlzyxvnDzy19LlwAtDTcHG5ZcaWyBtgvE46m1kR7ed9ygwml7QRilDaFzCrG4cu5OkyGP+4OvJBvMkh8Jn5QnWTtJMlxsmh1x8YY/qhMrk3yT0/vtIbwAzkjTL7f9QTHXRTXrednJSOIHojfDAj8m9Ek+zptCuP9pkYljrtcMcnjWoLiETqXWKwGFPtkWcl51X13U4o5JRiJ/LjIY3YYV0TIB33u1A8oFtWjSlCOf/rDK06FSE4xmoGN240suTpiNGpQANabjjOmuXI0URyOCHwW0BLxZ332J46X+HIo7Z78Zct2ZBQGXV+gv5URlHUZp/aN5J3KkBLRkjp2KYj7Fh6U3nRkcTD0R/IoeJFmitenk4P7j0E+AoC0SDQphYnG2YApvfe6VF2CbnVzBuml40Gr479RB3rAP0jekRAU+FppYobwx6hAx/pICpQhUVed8jJYqAD4wauPEwXnzxvBn0zoUyelY2NT7ARTUtJa14orShx6wfPEkVx1PDEEULfbxoZqnYSGKTmsMg7ewfpeuCEgUTC7sDuPhGJYtlPdCNcOIsQn3COVXN0PR/u4pC8s1uhck+GKDJvLbg0QfdbtotJxtpM6T5xEunwaLBwnd7KWg6msJYehvv2S/GIPWE2KbIKVmbgaA+XVAfYp0g2sRAPR7yvp+1C5wt0O0jXiMQt7k1SP9XlW+DT9iWjrRiCKYwTg1RAYPfwZbT8DkghoiR+y6q+8eYLTjxpVE7KghUmW08QYBxmBAenW1RkvtZKWD74TkXWwC1iwmkNXrgLHRX0Y/xwOLb3T6InQdZeMPtPch+2H2I6CUh/wOMr6Jpb8bjmH9My+DdxMgMPuwgZgkM34hhMW4iL2ELxuyTIx4ODALlw6vqYxGiv0pu9EpExHyr2NsR3NGteVbYb+1APjfVfVt4vN3M874cwx9Hi/+eNIw7HQIZQF/BYSd5rcSd5jVEWk3x8p7VNOZ1dT9Jm8Srqb5Pf9PUfRGjYycuP1QQu7+RfGgSrtycG6aySYr3+FowDTa4R3TZ0Xr9ky51Pni38AU073fg+rzMhp1D1dRZgBaFX15li7jepJ0Q2aaieD1jZCZMcNAlMx/7mzHVZ+IIVx1IMfHDPWaGQlgj/le3sO4sQPHmcmWd30kpAWYG8ime01Io0coV8FvcKM6wxGsr0Z7sEshlcps8rAVpuphn67IgoiGsR8y9NFAtsQ6cUPO7uJKlJZPU9MPLne9r8a/7EKiN/ESKtMe/RyCqLAIcEkI6t7nf2d8ub7Lnc0c9ul+p4a7UNqQARaXrutQEdZ8s49wUP+S1Py0l7FbnKfAAxj0Bd6JfExf6KgKTCvhIYs3Z0dVNjuz8VOLoYk6IiypexJbRqvabb2PL6h8CUjX5alNqEhgLvi7PY8BSCQ7dvgzB/1uF1WpYVro5DmsDFvo9EU/opf2tCQAxdVPHp1vRKwo2jcXkMz4nTfW7ZBPDarQNii3JEKb9MYua0qllK/hghX9lekNM36MuenMYjaZqSwX8Nq0O66L05aoryieisUrcvtu4xkg0/Kfp01Pj0aAl1onzzo3x3bcWA9T4ARyxwgqwxtvCL9DpBadWvF7w3PX4JQ6jv4i08qiwP4eaGv0kMpOUb4utCpMsSiJlynpl2gmwvsHW0+BnRV8UL5EcXYyF4XNWBA+bFcI4Qp0gPmYBqXR7Dy309REK9+Mlz3UgFYHKG74Lu23B7mKrOP/TlS0+hxPR488X044BYlEFRgbhe6LpwYVevNm1+JjlhMJksdh83G4HmJh5i9L3oryXf2ZNeBwYvGi+kgmOg08M/G7vb0JY2M6Hk5/Qei/8ddrWVf2MeXlWx/LovDHNVmxfNESTNX7A/akUVbUqrXrzpT6eB55ymDXr4sfNr52fIaQjX3cQsON6Drx5ODYWYqZ/CdUIcUTNnE7UsG0BeUIv/Kv7s/8cp0mcwdyD/nhOPI1LolDiCcXaTQXteGlVJfdYGwnbIMGpgXuVojlGuA4Gr/fI/8w78z4WP1tspU6MGa5TWUXcDmyOR1WF4z5QrGTOxHiRwT8rV9trxH2itJj8BpDkGaSA8aRcXIcRSQmRldRCO4sH095nexCYafX42ua1cSmci8J6ShdHrLs/LDnuXt4snvfR/5+R8gkjAPBwgK0TJ50ZI4hzbLsX4r5Bo5p90gN6fVcs9HZI41t83rO8XvFIjvFMQXD3DUUkGFW14U1Pca/i6VjF2MuUorBDSqFM2lGQmp4gTJpvTwuhnVeUfFBA8TVun+flva5zkYfG6SaQkEaa3hvFTXXbOlFktmbXkgHxW05uJ7zBCHFyreY6/xwVYFhSe2ytupqOH0UXFGQ/nahXigx4+wNPQYMrTHkd6wbalwUaU9eqTdUDQO73TxECqStKr4/3q4h+yZxG4hphjFkBfoATLZAAWbCZd/wQjr3IHLGNtsCsFd1e2QH39t0X3Mu9/QgczqLIiCR9dfkeYzSAWtOCwvToR2fTdgwBYR7pysAC879a6NISSK6wHc9Z73B+O49EsZvMcoQn3khZiU5kjKCxPtct4AWJVsh+PjoP/qk2rbQs+nFTNeHTFRNZXleiSEk3gozESa8mqi5uionA4pbp5WGCFyG9k3JCJU4mN/URvdMumUe+hxD1Ucb9FFM10qE21yKPvJdcUl73+M1WjG+esDCdCnsX81an4GjDHCjSNCsWIbge754qKeuEr0zU4crJfQcFcUMY5TntPVc+zTqlN3RKx6urKwmsLEQX206sviWrGhTZT6pMm2Z3xHADNDOzVA3ldWWJw8aDEj7wujoN8h9/a9qFDuJxqoYvoCAzWWwwVbZ3ENXJbI4IxMkEv2GnldTBUU2HKZbq7KKXHKs4GhGFdwf9XXKaenyFYLPy+qbeRUHMJE3IksSSt0Jhqdo5Se8mAA6FtfkTEHVg+Wbzp0C1uHl+6Zki/zFzSybd+MrpTMb4VnG2neqwHjjMqRs2EjjNSX3xZ/x19/4xn84i5C9sF0bvuNwTOlVYOYGEuuqkTAuCuet9qYtZS3hMY39pPieB5Zoeueq21EAER4cJR4j0ZHjxu2hD2NqrE4M6NPcPecK2krLG+n4HIfMKS6PExYugXOLK8iGQjf5knMWDWBsErXyhgobFC3UUyebEv80Yk8frbXoGcaZA0fR+brIO4x3HIYYu/5UazjIF/ZtXNjFMEF0Ytx/v+U0LbBzjQAybxfQO8d3+XX+nVaM197HpyHxVtt34bn/Nc9N4lf5BcJiAfQaypzc0nROdTm7NG+prTm6kuiMXsTVD8Wk9n0KJApDTlG1a8HvRanTo9wp+CNWWiEet26kXAMMShLpwAA=" alt="McDonald's Famous Orders Campaign Visual" />
+      </div>
+    </section>
+
+    <!-- Subtopic Navigation Tabs -->
+    <nav class="nav-tabs" role="tablist" aria-label="Activity Subtopics">
+      <button class="tab-btn active" data-tab="sec-background" onclick="switchTab('sec-background')">
+         Background
+      </button>
+      <button class="tab-btn" data-tab="sec-task1" onclick="switchTab('sec-task1')">
+         Task 1
+      </button>
+      <button class="tab-btn" data-tab="sec-task2" onclick="switchTab('sec-task2')">
+         Task 2
+      </button>
+      <button class="tab-btn" data-tab="sec-task3" onclick="switchTab('sec-task3')">
+         Task 3
+      </button>
+      <button class="tab-btn" data-tab="sec-task4" onclick="switchTab('sec-task4')">
+         Task 4
+      </button>
+      <button class="tab-btn" data-tab="sec-task5" onclick="switchTab('sec-task5')">
+         Task 5
+      </button>
+    </nav>
+
+    <!-- SECTION 0: BACKGROUND & CAMPAIGN OVERVIEW -->
+    <section id="sec-background" class="section-panel active">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <div class="section-label">Case Study Overview</div>
+            <h2 class="section-title">Background</h2>
+            <p class="section-desc">How Celebrity Endorsements, Social Media and Integrated Advertising Influence Consumer Behaviour</p>
+          </div>
+        </div>
+
+        <p style="margin-bottom: 14px;">
+          In 2020, <strong>McDonald's</strong> introduced its <strong>Famous Orders</strong> campaign to reconnect with younger consumers, particularly multicultural youth in the United States.
+        </p>
+        <p style="margin-bottom: 14px;">
+          The campaign was built around a simple consumer insight: <em>everyone has a favourite McDonald's order, including celebrities</em>. Instead of creating an entirely new product, McDonald's collaborated with well-known personalities and turned their actual favourite menu combinations into limited-time promotional meals.
+        </p>
+
+        <div class="slogan-banner">
+          <span>Core Consumer Insight</span>
+          <strong>&ldquo;Everyone has a favourite McDonald's order, including celebrities.&rdquo;</strong>
+        </div>
+
+        <h3 style="font-size: 1.08rem; margin-bottom: 6px; color: #000000;">Notable Celebrity Collaborations</h3>
+        <div class="concept-grid">
+          <div class="concept-card">
+            <h4>🎤 Travis Scott</h4>
+            <p>A rapper and McDonald's fan whose signature meal became the campaign's first major collaboration.</p>
+          </div>
+          <div class="concept-card">
+            <h4>🎶 J Balvin</h4>
+            <p>The Colombian music artist whose favourite McDonald's order became another promotional meal.</p>
+          </div>
+          <div class="concept-card">
+            <h4>💜 BTS</h4>
+            <p>The global K-pop group whose collaboration introduced a specially branded meal.</p>
+          </div>
+          <div class="concept-card">
+            <h4>🔥 Saweetie</h4>
+            <p>The American rapper whose favourite menu combination became another celebrity-inspired offering.</p>
+          </div>
+        </div>
+
+        <p style="margin-top: 18px; margin-bottom: 14px;">
+          The campaign extended beyond traditional celebrity endorsements. McDonald's integrated <strong>social media, television advertising, digital platforms, public relations, merchandise and mobile app promotions</strong> to create a connected consumer experience.
+        </p>
+        <p style="margin-bottom: 14px;">
+          For example, the Travis Scott collaboration encouraged fans to share their experiences online, including videos of themselves visiting McDonald's while playing his music. This generated organic social media conversations and additional publicity.
+        </p>
+
+        <h3 style="font-size: 1.08rem; margin-top: 22px; margin-bottom: 6px; color: #000000;">Campaign Results</h3>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value">23B+</div>
+            <div class="stat-label">Social impressions generated</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">2,100+</div>
+            <div class="stat-label">Media placements earned</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">+10%</div>
+            <div class="stat-label">Reported increase in sales during launch month</div>
+          </div>
+        </div>
+
+        <div class="role-callout">
+          <h4>Instructions</h4>
+          <p>
+            Each group will act as a <strong>media planning team appointed by McDonald's</strong>. Your task is to examine how the Famous Orders campaign uses celebrity endorsements, advertising and multiple media platforms to connect with consumers and influence purchasing decisions across Tasks 1–5.
+          </p>
+        </div>
+
+        <div class="section-footer">
+          <span style="font-size: 0.85rem; color: #000000;">Your responses auto-save in your browser as you type.</span>
+          <button class="btn primary" onclick="switchTab('sec-task1')">Start Task 1 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: TASK 1 -->
+    <section id="sec-task1" class="section-panel">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <div class="section-label">Task 1</div>
+            <h2 class="section-title">Understanding the Media–Advertising–Consumer Relationship</h2>
+            <p class="section-desc">Analyse how McDonald's Famous Orders campaign connects celebrities, media platforms and consumers.</p>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-header">
+            <div>
+              <span class="q-num">Question 1</span>
+              <div class="q-text">Why did McDonald's use celebrities to promote its menu rather than relying exclusively on conventional advertising?</div>
+            </div>
+          </div>
+          <textarea id="t1_q1" class="response-box save-field" placeholder="Write your group's analysis here..."></textarea>
+          <button class="hint-toggle" onclick="toggleHint('hint_t1_1')">💡 Need a guiding prompt?</button>
+          <div class="hint-box" id="hint_t1_1">
+            Consider how featuring real favourite orders of cultural icons makes existing menu items feel fresh, culturally relevant, and relatable without R&amp;D costs for new food products.
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-header">
+            <div>
+              <span class="q-num">Question 2</span>
+              <div class="q-text">How do celebrity endorsements help McDonald's reach younger consumers?</div>
+            </div>
+          </div>
+          <textarea id="t1_q2" class="response-box save-field" placeholder="Write your group's analysis here..."></textarea>
+          <button class="hint-toggle" onclick="toggleHint('hint_t1_2')">💡 Need a guiding prompt?</button>
+          <div class="hint-box" id="hint_t1_2">
+            Think about multicultural youth culture, music fandoms (hip-hop, Latin pop, K-pop), and how young audiences follow artists closely on social and streaming platforms.
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-header">
+            <div>
+              <span class="q-num">Question 3</span>
+              <div class="q-text">Why might consumers be interested in trying a meal associated with their favourite celebrity?</div>
+            </div>
+          </div>
+          <textarea id="t1_q3" class="response-box save-field" placeholder="Write your group's analysis here..."></textarea>
+          <button class="hint-toggle" onclick="toggleHint('hint_t1_3')">💡 Need a guiding prompt?</button>
+          <div class="hint-box" id="hint_t1_3">
+            Consider parasocial connection, shared identity with an idol, curiosity about an artist's genuine personal taste, and the excitement of limited-time exclusivity.
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-header">
+            <div>
+              <span class="q-num">Question 4</span>
+              <div class="q-text">How do social media platforms amplify the campaign's advertising messages?</div>
+            </div>
+          </div>
+          <textarea id="t1_q4" class="response-box save-field" placeholder="Write your group's analysis here..."></textarea>
+          <button class="hint-toggle" onclick="toggleHint('hint_t1_4')">💡 Need a guiding prompt?</button>
+          <div class="hint-box" id="hint_t1_4">
+            Link this to fans filming drive-thru visits while playing Travis Scott's music, viral trends, memes, and how user-generated content helped generate 23B+ impressions.
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-header">
+            <div>
+              <span class="q-num">Question 5</span>
+              <div class="q-text">How does the campaign demonstrate the relationship between media exposure, consumer engagement and purchasing behaviour?</div>
+            </div>
+          </div>
+          <textarea id="t1_q5" class="response-box save-field" placeholder="Write your group's analysis here..."></textarea>
+          <button class="hint-toggle" onclick="toggleHint('hint_t1_5')">💡 Need a guiding prompt?</button>
+          <div class="hint-box" id="hint_t1_5">
+            Trace the flow from multi-channel exposure (TV, social, PR, app) to participatory fan engagement (UGC, merch, memes) and measurable sales (+10% launch-month sales).
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <button class="btn" onclick="switchTab('sec-background')">← Back to Background</button>
+          <button class="btn primary" onclick="switchTab('sec-task2')">Next: Task 2 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: TASK 2 -->
+    <section id="sec-task2" class="section-panel">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <div class="section-label">Task 2</div>
+            <h2 class="section-title">Analysing Media's Influence on Consumer Decision-Making</h2>
+            <p class="section-desc">Examine how the Famous Orders campaign influences consumers throughout the buying process. Consider the role of celebrity endorsements, social media posts, television commercials, influencer content, mobile applications and limited-time promotional meals.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="interactive-table">
+            <thead>
+              <tr>
+                <th style="width: 17%;">Buying Stage</th>
+                <th style="width: 33%;">Media's Role</th>
+                <th style="width: 50%;">Example (Complete This Column)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="stage-pill">1. Awareness</span></td>
+                <td><strong>How do consumers discover the campaign?</strong><br><span style="color: #000000; font-size: 0.83rem;">Consider TV commercials, celebrity social announcements, PR news coverage, and trending posts.</span></td>
+                <td>
+                  <textarea id="t2_awareness" class="table-input save-field" placeholder="Provide a specific example of how consumers discover the Famous Orders campaign..."></textarea>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="stage-pill">2. Interest</span></td>
+                <td><strong>How does McDonald's attract consumer attention?</strong><br><span style="color: #000000; font-size: 0.83rem;">Consider viral fan videos playing Travis Scott's music, custom packaging (BTS), and influencer reactions.</span></td>
+                <td>
+                  <textarea id="t2_interest" class="table-input save-field" placeholder="Provide a specific example of how McDonald's attracts consumer attention..."></textarea>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="stage-pill">3. Decision</span></td>
+                <td><strong>How does media influence consumers' product preferences?</strong><br><span style="color: #000000; font-size: 0.83rem;">Consider authentic celebrity order pairings, peer reviews, and social proof over competing fast-food options.</span></td>
+                <td>
+                  <textarea id="t2_decision" class="table-input save-field" placeholder="Provide a specific example of how media shapes product preferences..."></textarea>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="stage-pill">4. Action</span></td>
+                <td><strong>How does the campaign encourage consumers to purchase?</strong><br><span style="color: #000000; font-size: 0.83rem;">Consider limited-time availability (FOMO), exclusive McDonald's mobile app deals, and drive-thru fan culture.</span></td>
+                <td>
+                  <textarea id="t2_action" class="table-input save-field" placeholder="Provide a specific example of how the campaign drives purchases..."></textarea>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-footer">
+          <button class="btn" onclick="switchTab('sec-task1')">← Back to Task 1</button>
+          <button class="btn primary" onclick="switchTab('sec-task3')">Next: Task 3 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TASK 3 -->
+    <section id="sec-task3" class="section-panel">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <div class="section-label">Task 3</div>
+            <h2 class="section-title">Evaluating Media Selection and Effectiveness</h2>
+            <p class="section-desc">Imagine McDonald's is introducing another celebrity-inspired meal and wants to attract university students in Malaysia. Evaluate the media platforms below and recommend how each could contribute to the campaign.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="interactive-table">
+            <thead>
+              <tr>
+                <th style="width: 20%;">Media Platform</th>
+                <th style="width: 34%;">Proposed Advertising Approach</th>
+                <th style="width: 46%;">Intended Purpose (Complete This Column)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="stage-pill">TikTok</span></td>
+                <td>Celebrity-led videos, short-form content and challenges</td>
+                <td>
+                  <textarea id="t3_tiktok" class="table-input save-field" placeholder="Explain TikTok's intended purpose for Malaysian university students..."></textarea>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="stage-pill">Instagram</span></td>
+                <td>Celebrity collaborations, promotional visuals and Stories</td>
+                <td>
+                  <textarea id="t3_instagram" class="table-input save-field" placeholder="Explain Instagram's intended purpose for Malaysian university students..."></textarea>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="stage-pill">YouTube</span></td>
+                <td>Behind-the-scenes videos, celebrity interviews and advertisements</td>
+                <td>
+                  <textarea id="t3_youtube" class="table-input save-field" placeholder="Explain YouTube's intended purpose for Malaysian university students..."></textarea>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="stage-pill">Television</span></td>
+                <td>Celebrity commercials and promotional advertisements</td>
+                <td>
+                  <textarea id="t3_tv" class="table-input save-field" placeholder="Explain Television's intended purpose for the campaign..."></textarea>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="stage-pill">McDonald's mobile app</span></td>
+                <td>Exclusive promotions, notifications and ordering features</td>
+                <td>
+                  <textarea id="t3_app" class="table-input save-field" placeholder="Explain the McDonald's mobile app's intended purpose for driving student purchases..."></textarea>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="font-size: 1.05rem; margin-bottom: 12px;">Quick Platform Selection</h3>
+        <div class="selector-row">
+          <div class="selector-card">
+            <label for="t3_pick_awareness">Most effective for Awareness:</label>
+            <select id="t3_pick_awareness" class="save-field">
+              <option value="">-- Select platform --</option>
+              <option value="TikTok">TikTok</option>
+              <option value="Instagram">Instagram</option>
+              <option value="YouTube">YouTube</option>
+              <option value="Television">Television</option>
+              <option value="McDonald's mobile app">McDonald's mobile app</option>
+            </select>
+          </div>
+          <div class="selector-card">
+            <label for="t3_pick_engagement">Most effective for Excitement &amp; Engagement:</label>
+            <select id="t3_pick_engagement" class="save-field">
+              <option value="">-- Select platform --</option>
+              <option value="TikTok">TikTok</option>
+              <option value="Instagram">Instagram</option>
+              <option value="YouTube">YouTube</option>
+              <option value="Television">Television</option>
+              <option value="McDonald's mobile app">McDonald's mobile app</option>
+            </select>
+          </div>
+          <div class="selector-card">
+            <label for="t3_pick_purchases">Most effective for Actual Purchases:</label>
+            <select id="t3_pick_purchases" class="save-field">
+              <option value="">-- Select platform --</option>
+              <option value="TikTok">TikTok</option>
+              <option value="Instagram">Instagram</option>
+              <option value="YouTube">YouTube</option>
+              <option value="Television">Television</option>
+              <option value="McDonald's mobile app">McDonald's mobile app</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <span class="q-num">Question 1</span>
+          <div class="q-text">Which platform would be most effective in generating awareness among university students?</div>
+          <textarea id="t3_q1" class="response-box save-field" placeholder="Identify the platform and explain why it generates the widest awareness among university students in Malaysia..."></textarea>
+        </div>
+
+        <div class="question-block">
+          <span class="q-num">Question 2</span>
+          <div class="q-text">Which platform would be most effective in creating excitement and consumer engagement?</div>
+          <textarea id="t3_q2" class="response-box save-field" placeholder="Identify the platform and explain how its interactive features spark excitement and engagement..."></textarea>
+        </div>
+
+        <div class="question-block">
+          <span class="q-num">Question 3</span>
+          <div class="q-text">Which platform would be most effective in encouraging actual purchases?</div>
+          <textarea id="t3_q3" class="response-box save-field" placeholder="Identify the platform and explain how it converts student interest into immediate orders..."></textarea>
+        </div>
+
+        <div class="question-block">
+          <span class="q-num">Question 4</span>
+          <div class="q-text">Should McDonald's prioritise celebrity-driven social media or adopt an integrated media strategy combining digital and traditional media? Justify your decision.</div>
+          <textarea id="t3_q4" class="response-box save-field" placeholder="State your group's strategic recommendation and justify it using insights from the Famous Orders campaign..."></textarea>
+        </div>
+
+        <div class="section-footer">
+          <button class="btn" onclick="switchTab('sec-task2')">← Back to Task 2</button>
+          <button class="btn primary" onclick="switchTab('sec-task4')">Next: Task 4 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: TASK 4 -->
+    <section id="sec-task4" class="section-panel">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <div class="section-label">Task 4</div>
+            <h2 class="section-title">Critical Thinking</h2>
+            <p class="section-desc">Critically evaluate celebrity endorsements, authenticity, user-generated content, and brand risks.</p>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <span class="q-num">Question 1</span>
+          <div class="q-text">Are celebrity endorsements more effective than traditional advertising in attracting younger consumers? Why?</div>
+          <textarea id="t4_q1" class="response-box save-field" placeholder="Compare youth trust, cultural relevance, ad-skipping habits, and parasocial appeal..."></textarea>
+        </div>
+
+        <div class="question-block">
+          <span class="q-num">Question 2</span>
+          <div class="q-text">Does celebrity popularity automatically translate into increased product sales?</div>
+          <textarea id="t4_q2" class="response-box save-field" placeholder="Discuss brand-celebrity fit, pricing, accessibility, product appeal, and execution..."></textarea>
+        </div>
+
+        <div class="question-block">
+          <span class="q-num">Question 3</span>
+          <div class="q-text">How important is the authenticity of a celebrity's relationship with a brand when planning an advertising campaign?</div>
+          <textarea id="t4_q3" class="response-box save-field" placeholder="Analyse how genuine fandom (like Travis Scott actually eating the meal) affects consumer credibility..."></textarea>
+        </div>
+
+        <div class="question-block">
+          <span class="q-num">Question 4</span>
+          <div class="q-text">Can user-generated content and social media conversations be more influential than paid advertisements?</div>
+          <textarea id="t4_q4" class="response-box save-field" placeholder="Evaluate peer trust, organic social proof, viral participation, and message control..."></textarea>
+        </div>
+
+        <div class="question-block">
+          <span class="q-num">Question 5</span>
+          <div class="q-text">What risks might a brand face when its advertising strategy depends heavily on celebrity endorsements?</div>
+          <textarea id="t4_q5" class="response-box save-field" placeholder="Consider celebrity scandals/controversies, high endorsement fees, overshadowing the brand, and short-lived hype..."></textarea>
+        </div>
+
+        <div class="section-footer">
+          <button class="btn" onclick="switchTab('sec-task3')">← Back to Task 3</button>
+          <button class="btn primary" onclick="switchTab('sec-task5')">Next: Task 5 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: TASK 5 -->
+    <section id="sec-task5" class="section-panel">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <div class="section-label">Task 5</div>
+            <h2 class="section-title">Group Presentation</h2>
+            <p class="section-desc">Organise your team's key findings and verify that all four presentation requirements are covered before presenting to the class.</p>
+          </div>
+        </div>
+
+        <h3 style="font-size: 1rem; margin-bottom: 12px;">Presentation Readiness Checklist</h3>
+        <ul class="checklist">
+          <li>
+            <input type="checkbox" id="chk_1" class="save-check" />
+            <label for="chk_1" style="cursor:pointer;"><strong>1. Campaign Analysis:</strong> Explain your analysis of the Famous Orders campaign.</label>
+          </li>
+          <li>
+            <input type="checkbox" id="chk_2" class="save-check" />
+            <label for="chk_2" style="cursor:pointer;"><strong>2. Platform Evaluation:</strong> Present your evaluation of the selected media platforms.</label>
+          </li>
+          <li>
+            <input type="checkbox" id="chk_3" class="save-check" />
+            <label for="chk_3" style="cursor:pointer;"><strong>3. Consumer Behaviour Influence:</strong> Explain how celebrity endorsements influence consumer behaviour.</label>
+          </li>
+          <li>
+            <input type="checkbox" id="chk_4" class="save-check" />
+            <label for="chk_4" style="cursor:pointer;"><strong>4. Justified Media Planning:</strong> Justify your media planning decisions with relevant examples.</label>
+          </li>
+        </ul>
+
+        <div class="question-block">
+          <span class="q-num">Presentation Outline</span>
+          <div class="q-text">Draft your group's presentation structure &amp; speaker notes below:</div>
+          <textarea id="t5_outline" class="response-box save-field" style="min-height: 155px;" placeholder="Part 1 / Speaker 1: Analysis of McDonald's Famous Orders Campaign...&#10;Part 2 / Speaker 2: How Celebrity Endorsements & Media Influence Consumer Buying Stages...&#10;Part 3 / Speaker 3: Evaluation of Selected Media Platforms for University Students in Malaysia...&#10;Part 4 / Speaker 4: Critical Insights, Risks & Media Planning Justifications..."></textarea>
+        </div>
+
+        <div class="section-footer">
+          <button class="btn" onclick="switchTab('sec-task4')">← Back to Task 4</button>
+          <button class="btn primary" onclick="openSummaryModal()">Compile &amp; Export Group Work ✓</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Summary / Export Modal -->
+  <div class="modal-backdrop" id="summaryModal">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 1.75rem;">Compiled Group Worksheet</h2>
+        <button class="btn" onclick="closeSummaryModal()">✕ Close</button>
+      </div>
+      <p style="font-size: 0.88rem; color: #000000; margin-top: 4px;">
+        Review your group’s complete answers below. You can copy them to clipboard, download as a text file, or print/save as PDF.
+      </p>
+      <div class="summary-output" id="summaryContent"></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end;">
+        <button class="btn" onclick="resetAllData()" style="color: #a93226; border-color: #e6b0aa; margin-right: auto;">Clear All Responses</button>
+        <button class="btn" onclick="copySummary()">Copy to Clipboard</button>
+        <button class="btn" onclick="downloadSummaryTxt()">Download .TXT</button>
+        <button class="btn primary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Progress saved automatically</div>
+
+  <script>
+    const STORAGE_KEY = 'mcdonalds_famous_orders_activity_v1';
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+      const targetPanel = document.getElementById(tabId);
+      const targetBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+      if (targetPanel) targetPanel.classList.add('active');
+      if (targetBtn) targetBtn.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleHint(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('open');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    function saveState() {
+      const data = {};
+      document.querySelectorAll('.save-field').forEach(el => {
+        data[el.id] = el.value;
+      });
+      document.querySelectorAll('.save-check').forEach(el => {
+        data[el.id] = el.checked;
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      updateProgress();
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        Object.keys(data).forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (el.type === 'checkbox') {
+            el.checked = Boolean(data[id]);
+          } else {
+            el.value = data[id];
+          }
+        });
+      } catch (e) {
+        console.error(e);
+      }
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const trackedIds = [
+        't1_q1', 't1_q2', 't1_q3', 't1_q4', 't1_q5',
+        't2_awareness', 't2_interest', 't2_decision', 't2_action',
+        't3_tiktok', 't3_instagram', 't3_youtube', 't3_tv', 't3_app',
+        't3_q1', 't3_q2', 't3_q3', 't3_q4',
+        't4_q1', 't4_q2', 't4_q3', 't4_q4', 't4_q5',
+        't5_outline'
+      ];
+      let filled = 0;
+      trackedIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.value.trim().length > 0) filled++;
+      });
+
+      const pct = Math.round((filled / trackedIds.length) * 100);
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('progressText').textContent = `${pct}% Completed (${filled}/${trackedIds.length})`;
+
+      // Mark section tabs completed
+      const sectionMap = {
+        'sec-task1': ['t1_q1', 't1_q2', 't1_q3', 't1_q4', 't1_q5'],
+        'sec-task2': ['t2_awareness', 't2_interest', 't2_decision', 't2_action'],
+        'sec-task3': ['t3_tiktok', 't3_instagram', 't3_youtube', 't3_tv', 't3_app', 't3_q1', 't3_q2', 't3_q3', 't3_q4'],
+        'sec-task4': ['t4_q1', 't4_q2', 't4_q3', 't4_q4', 't4_q5'],
+        'sec-task5': ['t5_outline']
+      };
+
+      Object.entries(sectionMap).forEach(([secId, ids]) => {
+        const btn = document.querySelector(`.tab-btn[data-tab="${secId}"]`);
+        if (!btn) return;
+        const done = ids.every(id => document.getElementById(id)?.value.trim().length > 0);
+        btn.classList.toggle('completed', done);
+      });
+    }
+
+    function buildCompiledText() {
+      const val = id => (document.getElementById(id)?.value.trim() || '[Not answered yet]');
+      return `FROM CELEBRITY INFLUENCE TO CONSUMER ACTION – THE POWER OF INTEGRATED MEDIA
+Case Study: <a href="https://wearesocial.com/us/case-study/mcdonalds-famous-orders" target="_blank" rel="noopener noreferrer" style="color: #000000; text-decoration: underline;">McDonald's Famous Orders – We Are Social Case Study</a>
+====================================================================
+Team Members: ${val('groupMembers')}
+
+--------------------------------------------------------------------
+TASK 1: UNDERSTANDING THE MEDIA–ADVERTISING–CONSUMER RELATIONSHIP
+--------------------------------------------------------------------
+1.1 Why did McDonald's use celebrities to promote its menu rather than relying exclusively on conventional advertising?
+${val('t1_q1')}
+
+1.2 How do celebrity endorsements help McDonald's reach younger consumers?
+${val('t1_q2')}
+
+1.3 Why might consumers be interested in trying a meal associated with their favourite celebrity?
+${val('t1_q3')}
+
+1.4 How do social media platforms amplify the campaign's advertising messages?
+${val('t1_q4')}
+
+1.5 How does the campaign demonstrate the relationship between media exposure, consumer engagement and purchasing behaviour?
+${val('t1_q5')}
+
+--------------------------------------------------------------------
+TASK 2: ANALYSING MEDIA'S INFLUENCE ON CONSUMER DECISION-MAKING
+--------------------------------------------------------------------
+- Awareness (How do consumers discover the campaign?):
+  ${val('t2_awareness')}
+
+- Interest (How does McDonald's attract consumer attention?):
+  ${val('t2_interest')}
+
+- Decision (How does media influence consumers' product preferences?):
+  ${val('t2_decision')}
+
+- Action (How does the campaign encourage consumers to purchase?):
+  ${val('t2_action')}
+
+--------------------------------------------------------------------
+TASK 3: EVALUATING MEDIA SELECTION AND EFFECTIVENESS
+--------------------------------------------------------------------
+Platform Evaluation (Intended Purpose):
+- TikTok (Celebrity-led videos, short-form content and challenges): ${val('t3_tiktok')}
+- Instagram (Celebrity collaborations, promotional visuals and Stories): ${val('t3_instagram')}
+- YouTube (Behind-the-scenes videos, celebrity interviews and advertisements): ${val('t3_youtube')}
+- Television (Celebrity commercials and promotional advertisements): ${val('t3_tv')}
+- McDonald's mobile app (Exclusive promotions, notifications and ordering features): ${val('t3_app')}
+
+Quick Platform Picks:
+- Most effective for Awareness: ${val('t3_pick_awareness')}
+- Most effective for Excitement & Engagement: ${val('t3_pick_engagement')}
+- Most effective for Actual Purchases: ${val('t3_pick_purchases')}
+
+3.1 Which platform would be most effective in generating awareness among university students?
+${val('t3_q1')}
+
+3.2 Which platform would be most effective in creating excitement and consumer engagement?
+${val('t3_q2')}
+
+3.3 Which platform would be most effective in encouraging actual purchases?
+${val('t3_q3')}
+
+3.4 Should McDonald's prioritise celebrity-driven social media or adopt an integrated media strategy combining digital and traditional media? Justify your decision.
+${val('t3_q4')}
+
+--------------------------------------------------------------------
+TASK 4: CRITICAL THINKING
+--------------------------------------------------------------------
+4.1 Are celebrity endorsements more effective than traditional advertising in attracting younger consumers? Why?
+${val('t4_q1')}
+
+4.2 Does celebrity popularity automatically translate into increased product sales?
+${val('t4_q2')}
+
+4.3 How important is the authenticity of a celebrity's relationship with a brand when planning an advertising campaign?
+${val('t4_q3')}
+
+4.4 Can user-generated content and social media conversations be more influential than paid advertisements?
+${val('t4_q4')}
+
+4.5 What risks might a brand face when its advertising strategy depends heavily on celebrity endorsements?
+${val('t4_q5')}
+
+--------------------------------------------------------------------
+TASK 5: GROUP PRESENTATION OUTLINE
+--------------------------------------------------------------------
+${val('t5_outline')}
+`;
+    }
+
+    function openSummaryModal() {
+      document.getElementById('summaryContent').textContent = buildCompiledText();
+      document.getElementById('summaryModal').classList.add('open');
+    }
+
+    function closeSummaryModal() {
+      document.getElementById('summaryModal').classList.remove('open');
+    }
+
+    function copySummary() {
+      navigator.clipboard.writeText(buildCompiledText()).then(() => {
+        showToast('Copied all responses to clipboard!');
+      });
+    }
+
+    function downloadSummaryTxt() {
+      const blob = new Blob([buildCompiledText()], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'McDonalds_Famous_Orders_Group_Worksheet.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetAllData() {
+      if (!confirm('Are you sure you want to clear all saved answers?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      document.querySelectorAll('.save-field').forEach(el => el.value = '');
+      document.querySelectorAll('.save-check').forEach(el => el.checked = false);
+      updateProgress();
+      openSummaryModal();
+      showToast('All responses cleared');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      document.querySelectorAll('.save-field').forEach(el => {
+        el.addEventListener('input', () => {
+          saveState();
+          showToast('Saved locally');
+        });
+        el.addEventListener('change', saveState);
+      });
+      document.querySelectorAll('.save-check').forEach(el => {
+        el.addEventListener('change', () => {
+          saveState();
+          showToast('Checklist updated');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
